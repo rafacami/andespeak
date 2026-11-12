@@ -1,0 +1,73 @@
+// Design-Tokens – einzige Quelle für Farben, Typografie, Abstände und Formen.
+// Werte aus design-system.md (geschätzt). TODO(content): echte Farben/Schriften des Auftraggebers.
+@mixin tokens {
+  // Farben
+  --color-bg: #f6f2e9; // Seitenhintergrund (Creme/Papier)
+  --color-surface: #fbf8f1; // Karten, Header
+  --color-primary: #14264a; // Marineblau: Text, Buttons, Footer, Inputs
+  --color-primary-hover: #1d3560;
+  --color-on-primary: #ffffff;
+  --color-accent: #b8935a; // Gold: Icons, Rahmen, Hervorhebung
+  --color-accent-strong: #c9a35f; // Gold auf Marineblau
+  --color-border: #d9c9a8; // dünne Kartenrahmen
+  --color-text: #14264a;
+  --color-text-muted: #4a5570;
+  --color-error: #b3261e;
+  --color-focus: var(--color-accent);
+
+  // Typografie (fluid, mobile-first)
+  --font-heading: 'Roboto', system-ui, sans-serif;
+  --font-body: 'Roboto Condensed', 'Roboto', system-ui, sans-serif;
+  --fw-regular: 400;
+  --fw-bold: 700;
+  --fs-h1: clamp(1.75rem, 1.2rem + 2.8vw, 3.5rem);
+  --fs-h2: clamp(1.5rem, 1.1rem + 1.8vw, 2.5rem);
+  --fs-h3: clamp(1.25rem, 1.1rem + 0.8vw, 1.5rem);
+  --fs-body: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --fs-small: 0.875rem;
+  --fs-nav: 1rem;
+  --fs-brand: clamp(1rem, 0.8rem + 1vw, 1.75rem);
+  --fs-input: 1rem; // ≥16px, verhindert Zoom auf iOS
+  --lh-tight: 1.15;
+  --lh-body: 1.5;
+  --letter-spacing-caps: 0.02em;
+
+  // Abstände (8px-Raster, fluid für Sektionen)
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2rem;
+  --space-6: 3rem;
+  --space-section: clamp(2rem, 1.5rem + 3vw, 4.5rem);
+  --gutter: clamp(1rem, 0.6rem + 2vw, 2rem); // seitlicher Innenabstand, mobil ≥ 16px
+
+  // Form
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+  --shadow-card: 0 4px 14px rgb(20 38 74 / 0.12);
+  --shadow-header: 0 1px 0 var(--color-border);
+  --border-width: 1px;
+  --border-card: var(--border-width) solid var(--color-border);
+  --focus-ring: 3px solid var(--color-focus);
+  --focus-offset: 2px;
+
+  // Layout
+  --container-max: 1200px;
+  --tap-target: 44px;
+  --logo-size: 52px;
+  --logo-size-lg: 80px;
+  --icon-size: 24px;
+
+  // Bewegung
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+
+  // Ebenen
+  --z-header: 100;
+  --z-menu: 110;
+  --z-skip: 1000;
+}

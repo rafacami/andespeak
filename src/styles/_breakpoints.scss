@@ -1,0 +1,24 @@
+@use 'sass:map';
+
+// Einzige Definition der Breakpoints (mobile-first, nur min-width).
+// CSS-Variablen funktionieren nicht in Media Queries, deshalb als Sass-Map.
+$breakpoints: (
+  sm: 480px,
+  md: 768px,
+  lg: 1024px,
+  xl: 1280px,
+);
+
+/// Ab Breite `$name` (inklusive). Beispiel: `@include bp.up(md) { ... }`
+@mixin up($name) {
+  @media (min-width: map.get($breakpoints, $name)) {
+    @content;
+  }
+}
+
+/// Container Query ab Breite `$name` für Komponenten mit `container-type: inline-size`.
+@mixin container-up($name) {
+  @container (min-width: #{map.get($breakpoints, $name)}) {
+    @content;
+  }
+}
