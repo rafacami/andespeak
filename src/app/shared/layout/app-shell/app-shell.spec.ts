@@ -56,6 +56,16 @@ describe('AppShell (Header, Footer, Sprachumschalter)', () => {
     expect($('h1')[0].textContent).toContain('Su expedición empieza aquí');
   });
 
+  it('zeigt das Logo-Siegel mit festen Massen und übersetztem Alt-Text', async () => {
+    await open('/en');
+    const logo = $('img.seal')[0] as HTMLImageElement;
+    expect(logo.getAttribute('src')).toBe('/images/logo-80.webp');
+    expect(logo.getAttribute('srcset')).toContain('2x');
+    expect(logo.getAttribute('width')).toBe('80');
+    expect(logo.getAttribute('height')).toBe('80');
+    expect(logo.alt).toBe('Andespeak Expeditions logo');
+  });
+
   it('Sprachumschalter behält die aktuelle Seite', async () => {
     await open('/de/zertifizierung');
     expect($('.langs__link').map((a) => a.getAttribute('href'))).toEqual([

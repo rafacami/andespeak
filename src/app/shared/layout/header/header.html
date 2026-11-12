@@ -52,10 +52,10 @@
       <img
         class="seal"
         [src]="logo.src"
+        [attr.srcset]="logo.srcset ?? null"
         [width]="logo.width"
         [height]="logo.height"
         [alt]="'header.logoAlt' | transloco"
-        fetchpriority="high"
       />
     }
   </div>

@@ -7,8 +7,10 @@ export const LANGS = ['de', 'en', 'es'] as const;
 export type Lang = (typeof LANGS)[number];
 
 export interface SiteLogo {
-  /** Pfad relativ zu `public/`, z. B. `/logo.svg` */
+  /** Pfad relativ zu `public/` (1x-Variante) */
   readonly src: string;
+  /** Varianten für hochauflösende Displays, z. B. `/a.webp 1x, /b.webp 2x` */
+  readonly srcset?: string;
   readonly width: number;
   readonly height: number;
 }
@@ -23,7 +25,7 @@ export interface SiteConfig {
   readonly locales: Readonly<Record<Lang, string>>;
   /** Name jeder Sprache in der Sprache selbst (Sprachumschalter) */
   readonly languageNames: Readonly<Record<Lang, string>>;
-  /** `null`, solange kein echtes Logo vorliegt – der Header zeigt dann nur die Wortmarke. */
+  /** `null` = kein Logo, der Header zeigt dann nur die Wortmarke. */
   readonly logo: SiteLogo | null;
   readonly contact: {
     readonly email: string;
@@ -53,7 +55,13 @@ export const SITE_CONFIG: SiteConfig = {
   defaultLang: 'de',
   locales: { de: 'de-CH', en: 'en-GB', es: 'es-EC' },
   languageNames: { de: 'Deutsch', en: 'English', es: 'Español' },
-  logo: null, // TODO(content): echtes Logo in public/ ablegen, z. B. { src: '/logo.svg', width: 160, height: 160 }
+  // Zuschnitt aus design/logo/logo-original.jpg (Skript: design/logo/crop-logo.cjs)
+  logo: {
+    src: '/images/logo-80.webp',
+    srcset: '/images/logo-80.webp 1x, /images/logo-160.webp 2x, /images/logo-240.webp 3x',
+    width: 80,
+    height: 80,
+  },
   contact: {
     // TODO(content): alle Kontaktdaten sind Platzhalter aus dem Mockup
     email: 'info@andespeak-expeditions.com',

@@ -44,6 +44,7 @@
   inline-size: var(--logo-size);
   block-size: var(--logo-size);
   object-fit: contain;
+  border-radius: 50%; // runde Siegelform, Papier-Ecken des Bildes ausblenden
 }
 
 .menu-toggle {
