@@ -1,0 +1,11 @@
+// TODO: entfernen, sobald die Seiten in Schritt 6 umgesetzt sind.
+.placeholder {
+  display: grid;
+  gap: var(--space-3);
+  padding-block: var(--space-section);
+}
+
+.lead {
+  font-size: var(--fs-h3);
+  color: var(--color-text-muted);
+}

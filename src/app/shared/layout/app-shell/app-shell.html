@@ -1,0 +1,8 @@
+<a class="skip-link" href="#main" (click)="skipToContent($event)">{{
+  'shell.skipLink' | transloco
+}}</a>
+<ap-header />
+<main id="main" class="main" tabindex="-1" #main>
+  <router-outlet />
+</main>
+<ap-footer />

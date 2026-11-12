@@ -1,0 +1,62 @@
+<header class="header">
+  <div class="header__inner container">
+    <a
+      class="brand"
+      [routerLink]="RouteKey.Home | apLink"
+      [attr.aria-label]="'header.homeLink' | transloco"
+    >
+      {{ site.companyName }}
+    </a>
+
+    <button
+      #toggle
+      class="menu-toggle"
+      type="button"
+      aria-controls="site-menu"
+      [attr.aria-expanded]="menuOpen()"
+      (click)="toggleMenu()"
+    >
+      <span
+        class="menu-toggle__icon"
+        [class.menu-toggle__icon--open]="menuOpen()"
+        aria-hidden="true"
+      >
+        <span></span>
+      </span>
+      <span class="visually-hidden">{{
+        (menuOpen() ? 'header.closeMenu' : 'header.openMenu') | transloco
+      }}</span>
+    </button>
+
+    <div id="site-menu" class="menu" [class.menu--open]="menuOpen()">
+      <nav class="nav" [attr.aria-label]="'header.mainNav' | transloco">
+        <ul role="list" class="nav__list">
+          @for (item of nav(); track item.labelKey) {
+            <li>
+              <a
+                class="nav__link"
+                [routerLink]="item.commands"
+                routerLinkActive="nav__link--active"
+                ariaCurrentWhenActive="page"
+                [routerLinkActiveOptions]="{ exact: item.exact }"
+                >{{ item.labelKey | transloco }}</a
+              >
+            </li>
+          }
+        </ul>
+      </nav>
+      <ap-language-switcher class="menu__lang" />
+    </div>
+
+    @if (site.logo; as logo) {
+      <img
+        class="seal"
+        [src]="logo.src"
+        [width]="logo.width"
+        [height]="logo.height"
+        [alt]="'header.logoAlt' | transloco"
+        fetchpriority="high"
+      />
+    }
+  </div>
+</header>

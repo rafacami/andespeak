@@ -1,12 +1,11 @@
-import { Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
+/** Wurzel: nur das Router-Outlet. Header/Footer liegen in der AppShell (Route `:lang`). */
 @Component({
-  imports: [RouterOutlet],
   selector: 'ap-root',
-  styleUrl: './app.scss',
-  templateUrl: './app.html',
+  imports: [RouterOutlet],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<router-outlet />',
 })
-export class App {
-  protected readonly title = signal('andespeak');
-}
+export class App {}

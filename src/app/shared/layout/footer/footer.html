@@ -1,0 +1,28 @@
+<footer class="footer">
+  <div class="container footer__inner">
+    <p class="footer__contact">
+      <span>
+        <strong>{{ 'footer.email' | transloco }}:</strong>
+        <a [href]="'mailto:' + site.contact.email">{{ site.contact.email }}</a>
+      </span>
+      <span class="footer__sep" aria-hidden="true">|</span>
+      <span>
+        <strong>{{ 'footer.phone' | transloco }}:</strong>
+        <a [href]="'tel:' + site.contact.phoneE164">{{ site.contact.phone }}</a>
+      </span>
+    </p>
+
+    <div class="footer__meta">
+      <nav [attr.aria-label]="'footer.legalNav' | transloco">
+        <ul role="list" class="footer__links">
+          @for (item of legal(); track item.labelKey) {
+            <li>
+              <a [routerLink]="item.commands">{{ item.labelKey | transloco }}</a>
+            </li>
+          }
+        </ul>
+      </nav>
+      <p class="footer__copy">© {{ year }} {{ site.companyName }}</p>
+    </div>
+  </div>
+</footer>
