@@ -1,0 +1,86 @@
+{
+  "_meta": {
+    "status": "DRAFT – review by a translator before going live (TODO(content))"
+  },
+  "common": {
+    "placeholder": "Content coming soon."
+  },
+  "shell": {
+    "skipLink": "Skip to content"
+  },
+  "header": {
+    "homeLink": "Andespeak Expeditions – go to homepage",
+    "mainNav": "Main navigation",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "logoAlt": "Andespeak Expeditions logo"
+  },
+  "language": {
+    "label": "Choose language"
+  },
+  "footer": {
+    "email": "Email",
+    "phone": "Phone",
+    "legalNav": "Legal"
+  },
+  "nav": {
+    "expeditions": "Expeditions",
+    "certification": "Certification",
+    "about": "About us",
+    "contact": "Contact",
+    "imprint": "Legal notice",
+    "privacy": "Privacy"
+  },
+  "home": {
+    "title": "High-Altitude Mountaineering in the Andes – Andespeak",
+    "description": "Private expeditions to Cotopaxi and Chimborazo in Ecuador. Your preferred dates, local UIAGM/ASEGUIM mountain guides and personal advice from Switzerland.",
+    "hero": {
+      "title": "High-altitude mountaineering in the Andes",
+      "subtitle": "High Altitude Expeditions Ecuador"
+    }
+  },
+  "expeditions": {
+    "title": "Ecuador Expeditions: Cotopaxi & Chimborazo – Andespeak",
+    "description": "Cotopaxi Classic (5,897 m, 7 days) and Chimborazo Classic (6,263 m, 6 days): private summit expeditions with certified mountain guides.",
+    "heading": "Our high-altitude expeditions"
+  },
+  "certification": {
+    "title": "Certified Mountain Guides in Ecuador – Andespeak",
+    "description": "Our mountain guides hold IFMGA/UIAGM and ASEGUIM certifications. This is how we ensure safety and high standards on every expedition.",
+    "heading": "Our mountain guides: internationally certified professionalism"
+  },
+  "about": {
+    "title": "About Us: Your Partner for Andes Expeditions – Andespeak",
+    "description": "Andespeak Expeditions connects you with local mountain guides in Ecuador: tailor-made expeditions, flexible dates and personal support.",
+    "hero": {
+      "title": "Behind Andespeak: a passion for the Andes",
+      "subtitle": "Your local bridge to your mountain dreams"
+    }
+  },
+  "contact": {
+    "title": "Contact & Enquiry for Your Expedition – Andespeak",
+    "description": "Send us an enquiry for your expedition in Ecuador and we will get back to you within 24 hours – by contact form, email or WhatsApp.",
+    "hero": {
+      "title": "Your expedition starts here: contact",
+      "subtitle": "Personal, individual advice for your mountain adventure"
+    }
+  },
+  "imprint": {
+    "title": "Legal Notice – Andespeak Expeditions",
+    "description": "Legal notice of Andespeak Expeditions: information about the provider, contact address and the persons responsible for this website.",
+    "heading": "Legal notice"
+  },
+  "privacy": {
+    "title": "Privacy Policy – Andespeak Expeditions",
+    "description": "Privacy policy of Andespeak Expeditions: which data we process when you visit this website or send an enquiry, and what rights you have.",
+    "heading": "Privacy policy"
+  },
+  "notFound": {
+    "title": "Page Not Found – Andespeak Expeditions",
+    "description": "This page does not exist. Go back to the homepage or browse our expeditions to Cotopaxi and Chimborazo in Ecuador.",
+    "heading": "Page not found",
+    "text": "The page you are looking for does not exist or has been moved.",
+    "backHome": "Go to homepage",
+    "toExpeditions": "Our expeditions"
+  }
+}
