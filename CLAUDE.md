@@ -160,13 +160,26 @@ Semantisches HTML (`header`, `nav`, `main`, `footer`), Skip-Link, sichtbare Foku
 - Kleine, thematisch getrennte Commits.
 
 ## Arbeitsreihenfolge
-1. Projekt mit SSR/Prerendering, Tokens, globale Styles, i18n und `site.config.ts`.
-2. `app.routes.ts` mit allen Seiten (zunächst Platzhalterkomponenten) und `AppShell` mit Header/Footer, Burger-Menü, Sprachumschalter.
+1. ✅ Projekt mit SSR/Prerendering, Tokens, globale Styles, i18n und `site.config.ts`.
+2. ✅ `app.routes.ts` mit allen Seiten (zunächst Platzhalterkomponenten) und `AppShell` mit Header/Footer, Burger-Menü, Sprachumschalter.
 3. `SeoService` (Title, Meta, Canonical, hreflang, Open Graph, JSON-LD), Sitemap- und robots-Erzeugung.
 4. Shared-UI (Button, Card, FormField, Icon, PageHero, CertBadge ...).
 5. Repositories mit Mock-Daten.
 6. Seiten: Home, Expeditionen, Zertifizierung, Über uns, Kontakt, rechtliche Seiten, 404.
 7. Responsive-Prüfung auf allen Breiten, Barrierefreiheit, SEO-Prüfung (Lighthouse), Lint, Build.
+
+## Projektstand & Notizen (von Claude laufend gepflegt)
+**Anweisung an Claude:** Diesen Abschnitt, die Häkchen (✅) in der Arbeitsreihenfolge und die «Offenen Punkte» unten **selbständig und ohne Aufforderung** aktuell halten. Aktualisieren, sobald:
+- ein Schritt der Arbeitsreihenfolge abgeschlossen ist (✅ setzen, «Aktueller Stand» anpassen),
+- im Gespräch eine Entscheidung fällt, ein Thema zurückgestellt wird oder ein neuer offener Punkt entsteht,
+- ein offener Punkt geklärt ist (dann streichen oder als erledigt vermerken).
+
+Regeln: knapp, mit Datum (JJJJ-MM-TT), nur Projektwissen, das nicht schon aus Code oder Git-Log hervorgeht. Die Änderung an `CLAUDE.md` in den passenden thematischen Commit aufnehmen oder als eigenen `docs:`-Commit, wenn Commits erlaubt sind; sonst im Arbeitsbaum lassen und erwähnen. Am Ende einer Antwort kurz sagen, was hier geändert wurde.
+
+**Aktueller Stand** (2026-11-17): Schritte 1–2 erledigt. Nächster Schritt: 3 (`SeoService`, `sitemap.xml`, `robots.txt`), noch nicht begonnen, wartet auf Freigabe des Users. Vorbereitet sind die Routendaten (`titleKey`, `descriptionKey`, `seo.*`) und die Basis-URL in `site.config.ts`.
+
+**Zurückgestellt / Notizen**
+- 2026-11-17 Logo: Das aktuelle Logo (`public/images/logo-*.webp`) ist aus dem gelieferten JPG zugeschnitten (`design/logo/`), also ohne Transparenz (eingebrannter Hintergrund) und nicht vektorbasiert. Besser: SVG oder transparentes PNG (≥ 512×512) beim Auftraggeber anfordern. Vom User zurückgestellt («kommen wir später darauf zurück»), nicht von selbst angehen.
 
 ## Do / Don't
 - Do: Platzhaltertexte mit `TODO(content)` markieren.
@@ -177,7 +190,7 @@ Semantisches HTML (`header`, `nav`, `main`, `footer`), Skip-Link, sichtbare Foku
 
 ## Offene Punkte (vom Auftraggeber)
 1. Inhalte: Combo-Expedition, "Individuell", Lawinenkunde (passt es?), Aussagen zu IFMGA/UIAGM/ASEGUIM, "Antwort in 24 Stunden".
-2. Domain (für Canonical, Sitemap, hreflang), echtes Logo (SVG/PNG), echte Fotos, Share-Bild, Factsheet-PDFs, Erlaubnis für Zertifikats-Logos.
+2. Domain (für Canonical, Sitemap, hreflang), echtes Logo (SVG oder transparentes PNG, aktuell nur Behelf aus JPG, siehe Projektstand), echte Fotos, Share-Bild, Factsheet-PDFs, Erlaubnis für Zertifikats-Logos.
 3. Endgültige Kontaktdaten, Impressum und Datenschutz (Schweizer DSG, ggf. DSGVO).
 4. Echte Farben und Schriften aus dem Design (Tokens anpassen).
 5. Übersetzer/Prüfung für EN und ES.
