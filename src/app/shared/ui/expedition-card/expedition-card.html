@@ -45,11 +45,21 @@
       </ul>
     }
 
-    @if (x.factsheetUrl; as pdf) {
-      <a apButton class="xc__cta" icon="download" [href]="pdf" download>
-        {{ 'ui.expedition.factsheet' | transloco }}
-        <span class="visually-hidden">{{ x.name }} (PDF)</span>
+    <div class="xc__actions">
+      @if (x.factsheetUrl; as pdf) {
+        <a apButton icon="download" [href]="pdf" download>
+          {{ 'ui.expedition.factsheet' | transloco }}
+          <span class="visually-hidden">{{ x.name }} (PDF)</span>
+        </a>
+      }
+      <a
+        class="xc__inquire"
+        [routerLink]="RouteKey.Contact | apLink"
+        [queryParams]="{ expedition: x.slug }"
+      >
+        {{ 'ui.expedition.inquire' | transloco }}
+        <span class="visually-hidden">: {{ x.name }}</span>
       </a>
-    }
+    </div>
   </div>
 </article>

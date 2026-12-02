@@ -5,6 +5,7 @@ import {
   Directive,
   ElementRef,
   inject,
+  input,
   signal,
 } from '@angular/core';
 import { NgControl } from '@angular/forms';
@@ -41,6 +42,12 @@ export class FieldControlDirective implements AfterContentInit {
   readonly isSelect =
     inject<ElementRef<HTMLElement>>(ElementRef).nativeElement.tagName === 'SELECT';
 
+  /**
+   * Eigene i18n-Schlüssel je Fehler, z. B. für die Datenschutz-Checkbox:
+   * `[apFieldMessages]="{ required: 'contact.form.privacyRequired' }"`
+   */
+  readonly apFieldMessages = input<Readonly<Record<string, string>>>({});
+
   private readonly ngControl = inject(NgControl, { self: true });
   private readonly destroyRef = inject(DestroyRef);
   /** Zählt Änderungen am Control (Wert, Status, touched), damit `error` neu berechnet wird. */
@@ -54,7 +61,8 @@ export class FieldControlDirective implements AfterContentInit {
     }
     const [name, value] = Object.entries(control.errors)[0];
     return {
-      key: `validation.${KNOWN_ERRORS.has(name) ? name : 'invalid'}`,
+      key:
+        this.apFieldMessages()[name] ?? `validation.${KNOWN_ERRORS.has(name) ? name : 'invalid'}`,
       params: typeof value === 'object' && value !== null ? (value as Record<string, unknown>) : {},
     };
   });

@@ -47,9 +47,21 @@
   padding-inline-start: var(--space-4);
 }
 
-.xc__cta {
-  justify-self: start;
+.xc__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
   margin-block-start: var(--space-2);
+}
+
+.xc__inquire {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--tap-target);
+  font-weight: var(--fw-bold);
+  text-decoration-color: var(--color-accent);
+  text-decoration-thickness: 2px;
 }
 
 // Breite Karte: Bild links, Text rechts
