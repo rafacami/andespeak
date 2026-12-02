@@ -1,0 +1,15 @@
+// Wiederverwendbare Flächen. Werte kommen ausschliesslich aus den Tokens.
+
+/// Karte: helle Fläche, dünner Goldrahmen, weicher Schatten.
+@mixin card {
+  background: var(--color-surface);
+  border: var(--border-card);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+/// Versal-Titel (z. B. CertBadge, ValueItem).
+@mixin caps {
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-caps);
+}

@@ -1,0 +1,47 @@
+:host {
+  --icon-color: currentColor;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-block-size: var(--tap-target);
+  padding: 0.75rem 1.5rem;
+  border: var(--border-width) solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-tight);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease),
+    border-color var(--duration-fast) var(--ease);
+}
+
+:host(:hover) {
+  background: var(--color-primary-hover);
+}
+
+:host(.btn--accent) {
+  border-color: var(--color-accent);
+  color: var(--color-accent-strong);
+  font-weight: var(--fw-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-caps);
+}
+
+:host(.btn--block) {
+  display: flex;
+  inline-size: 100%;
+}
+
+:host(:disabled),
+:host([aria-disabled='true']) {
+  opacity: 0.6;
+  cursor: not-allowed;
+  pointer-events: none;
+}

@@ -59,7 +59,13 @@
   --tap-target: 44px;
   --logo-size: 52px;
   --logo-size-lg: 80px;
+  --icon-size-sm: 18px;
   --icon-size: 24px;
+  --icon-size-lg: 40px;
+  --icon-size-xl: 56px;
+  --icon-stroke: 1.5;
+  --hero-min-block-size: clamp(9rem, 6rem + 12vw, 15rem);
+  --measure: 65ch; // max. Zeilenlänge für Fliesstext
 
   // Bewegung
   --duration-fast: 150ms;

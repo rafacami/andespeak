@@ -45,3 +45,6 @@ Thumbs.db
 
 # IDE
 *.iml
+
+# Globale Ignore-Regel "Icon" (macOS) trifft unter Windows auch diesen Ordner
+!src/app/shared/ui/icon/
