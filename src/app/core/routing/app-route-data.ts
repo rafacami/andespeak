@@ -14,6 +14,7 @@ export interface AppRouteData {
   seo?: {
     ogImage?: string;
     noindex?: boolean;
+    /** 'organization': JSON-LD aus site.config; 'trip': die Seite setzt TouristTrip selbst (SeoService.setPageStructuredData) */
     schema?: 'organization' | 'trip';
   };
 }

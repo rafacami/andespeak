@@ -10,6 +10,8 @@ import { absoluteUrl, type JsonLd, organizationSchema, serializeJsonLd } from '.
 
 /** Markiert Elemente im `<head>`, die dieser Service verwaltet (auch nach Prerendering/Hydration). */
 const MANAGED_ATTR = 'data-ap-seo';
+/** JSON-LD, das eine Seite selbst setzt (z. B. Expeditionen); überlebt `update()` der Navigation. */
+const PAGE_ATTR = 'data-ap-seo-page';
 const SHARE_IMAGE = { width: '1200', height: '630' } as const;
 
 /** Alles, was der Service für eine Seite braucht – aus Routendaten und URL abgeleitet. */
@@ -72,19 +74,35 @@ export class SeoService {
   }
 
   /**
-   * Seitenspezifisches JSON-LD (z. B. `TouristTrip` je Expedition, sobald die Daten da sind).
-   * Ersetzt das bisherige; wird bei der nächsten Navigation neu gesetzt.
+   * JSON-LD aus den Routendaten (z. B. Organisation). Ersetzt das bisherige; wird bei jeder
+   * Navigation neu gesetzt. Daten einer Seite gehören in `setPageStructuredData`.
    */
   setStructuredData(data: JsonLd | readonly JsonLd[] | null): void {
     this.removeManaged('script');
     if (!data) {
       return;
     }
+    this.appendJsonLd(data, MANAGED_ATTR);
+  }
+
+  private appendJsonLd(data: JsonLd | readonly JsonLd[], marker: string): void {
     const script = this.document.createElement('script');
     script.type = 'application/ld+json';
-    script.setAttribute(MANAGED_ATTR, '');
+    script.setAttribute(marker, '');
     script.textContent = serializeJsonLd(data);
     this.document.head.appendChild(script);
+  }
+
+  /**
+   * JSON-LD aus den Daten einer Seite (z. B. `TouristTrip` je Expedition). Getrennt vom JSON-LD der
+   * Routendaten, damit die Reihenfolge von Navigation und Datenladen keine Rolle spielt.
+   * Die Seite ersetzt es bei neuen Daten und entfernt es mit `null` beim Verlassen.
+   */
+  setPageStructuredData(data: JsonLd | readonly JsonLd[] | null): void {
+    this.document.head.querySelectorAll(`script[${PAGE_ATTR}]`).forEach((el) => el.remove());
+    if (data) {
+      this.appendJsonLd(data, PAGE_ATTR);
+    }
   }
 
   /** Absolute URL einer Seite, ohne abschliessenden Slash: `https://…/de/expeditionen`. */

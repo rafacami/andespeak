@@ -1,20 +1,11 @@
-import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
-import { PAGES, routes } from '../../../app.routes';
-import { provideI18n } from '../../../core/i18n/provide-i18n';
-import { PAGE_ROUTES } from '../../../core/routing/app-route-data';
+import { provideAppForTesting } from '../../../testing';
 
 describe('PageHeroComponent', () => {
   async function open(url: string): Promise<HTMLElement> {
     TestBed.configureTestingModule({
-      providers: [
-        provideZonelessChangeDetection(),
-        provideRouter(routes),
-        provideI18n(),
-        { provide: PAGE_ROUTES, useValue: PAGES },
-      ],
+      providers: [provideAppForTesting()],
     });
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl(url);

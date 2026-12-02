@@ -1,11 +1,7 @@
 import { DOCUMENT } from '@angular/common';
-import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
-import { PAGES, routes } from '../../../app.routes';
-import { provideI18n } from '../../../core/i18n/provide-i18n';
-import { PAGE_ROUTES } from '../../../core/routing/app-route-data';
+import { provideAppForTesting } from '../../../testing';
 
 describe('AppShell (Header, Footer, Sprachumschalter)', () => {
   let harness: RouterTestingHarness;
@@ -21,12 +17,7 @@ describe('AppShell (Header, Footer, Sprachumschalter)', () => {
 
   beforeEach(async () => {
     TestBed.configureTestingModule({
-      providers: [
-        provideZonelessChangeDetection(),
-        provideRouter(routes),
-        provideI18n(),
-        { provide: PAGE_ROUTES, useValue: PAGES },
-      ],
+      providers: [provideAppForTesting()],
     });
     harness = await RouterTestingHarness.create();
   });

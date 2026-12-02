@@ -1,13 +1,8 @@
 import { DOCUMENT } from '@angular/common';
-import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
-import { PAGES, routes } from '../../app.routes';
+import { provideAppForTesting } from '../../testing';
 import { SITE_CONFIG } from '../../site.config';
-import { provideI18n } from '../i18n/provide-i18n';
-import { PAGE_ROUTES } from '../routing/app-route-data';
-import { provideSeo } from './provide-seo';
 import { organizationSchema, serializeJsonLd, touristTripSchema } from './structured-data';
 
 const BASE = SITE_CONFIG.baseUrl;
@@ -39,13 +34,7 @@ describe('SeoService (über die Router-TitleStrategy)', () => {
 
   beforeEach(async () => {
     TestBed.configureTestingModule({
-      providers: [
-        provideZonelessChangeDetection(),
-        provideRouter(routes),
-        provideI18n(),
-        provideSeo(),
-        { provide: PAGE_ROUTES, useValue: PAGES },
-      ],
+      providers: [provideAppForTesting()],
     });
     head = TestBed.inject(DOCUMENT).head;
     harness = await RouterTestingHarness.create();
