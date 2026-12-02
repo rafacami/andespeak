@@ -16,8 +16,8 @@
   --color-focus: var(--color-accent);
 
   // Typografie (fluid, mobile-first)
-  --font-heading: 'Roboto', system-ui, sans-serif;
-  --font-body: 'Roboto Condensed', 'Roboto', system-ui, sans-serif;
+  --font-heading: 'Roboto', 'Roboto Fallback', system-ui, sans-serif;
+  --font-body: 'Roboto Condensed', 'Roboto Condensed Fallback', system-ui, sans-serif;
   --fw-regular: 400;
   --fw-bold: 700;
   --fs-h1: clamp(1.75rem, 1.2rem + 2.8vw, 3.5rem);

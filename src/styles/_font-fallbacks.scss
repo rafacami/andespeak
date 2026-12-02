@@ -1,0 +1,25 @@
+// Ersatzschriften mit angepasster Breite, solange die Webfonts laden (font-display: swap).
+// Ohne Anpassung ist Arial deutlich breiter als Roboto Condensed: Der Text bricht nach
+// dem Laden anders um und die Seite springt (CLS). Werte gemessen gegen Arial (Canvas).
+// Android hat kein Arial und nutzt system-ui (Roboto), das passt ohnehin.
+
+@font-face {
+  font-family: 'Roboto Condensed Fallback';
+  src: local('Arial');
+  font-weight: 400;
+  size-adjust: 88.7%;
+}
+
+@font-face {
+  font-family: 'Roboto Condensed Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 700;
+  size-adjust: 84.3%;
+}
+
+@font-face {
+  font-family: 'Roboto Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 700;
+  size-adjust: 93%; // Mittel aus Gross- (91.9 %) und gemischter Schreibung (94.2 %)
+}
