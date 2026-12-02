@@ -15,6 +15,6 @@ const prerenderedPages: ServerRoute[] = PAGES.filter((page) => page.path !== '**
 export const serverRoutes: ServerRoute[] = [
   { path: '', renderMode: RenderMode.Prerender },
   ...prerenderedPages,
-  // Unbekannte Pfade: clientseitig (404-Seite); Hosting-Fallback folgt in Schritt 3 (SEO)
+  // Unbekannte Pfade: clientseitig (404-Seite). Der Host liefert dafür 404.html (scripts/postbuild-seo.mjs) mit Status 404 aus.
   { path: '**', renderMode: RenderMode.Client },
 ];

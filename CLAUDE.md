@@ -38,7 +38,7 @@ Ein solides Frontend jetzt. Ein Backend (REST) wird später angehängt, **ohne K
     descriptionKey: string;      // i18n-Schlüssel für Meta-Description (Pflicht!)
     nav?: { labelKey: string; order: number; area: 'main' | 'footer' };
     hero?: { titleKey: string; subtitleKey?: string; image?: string };
-    seo?: { ogImage?: string; noindex?: boolean; sitemapPriority?: number; schema?: 'organization' | 'trip' };
+    seo?: { ogImage?: string; noindex?: boolean; schema?: 'organization' | 'trip' };
   }
   export const PAGES: Routes = [
     { path: '',              pathMatch: 'full', loadComponent: () => import('./features/home/home.page'),
@@ -162,7 +162,7 @@ Semantisches HTML (`header`, `nav`, `main`, `footer`), Skip-Link, sichtbare Foku
 ## Arbeitsreihenfolge
 1. ✅ Projekt mit SSR/Prerendering, Tokens, globale Styles, i18n und `site.config.ts`.
 2. ✅ `app.routes.ts` mit allen Seiten (zunächst Platzhalterkomponenten) und `AppShell` mit Header/Footer, Burger-Menü, Sprachumschalter.
-3. `SeoService` (Title, Meta, Canonical, hreflang, Open Graph, JSON-LD), Sitemap- und robots-Erzeugung.
+3. ✅ `SeoService` (Title, Meta, Canonical, hreflang, Open Graph, JSON-LD), Sitemap- und robots-Erzeugung.
 4. Shared-UI (Button, Card, FormField, Icon, PageHero, CertBadge ...).
 5. Repositories mit Mock-Daten.
 6. Seiten: Home, Expeditionen, Zertifizierung, Über uns, Kontakt, rechtliche Seiten, 404.
@@ -176,9 +176,10 @@ Semantisches HTML (`header`, `nav`, `main`, `footer`), Skip-Link, sichtbare Foku
 
 Regeln: knapp, mit Datum (JJJJ-MM-TT), nur Projektwissen, das nicht schon aus Code oder Git-Log hervorgeht. Die Änderung an `CLAUDE.md` in den passenden thematischen Commit aufnehmen oder als eigenen `docs:`-Commit, wenn Commits erlaubt sind; sonst im Arbeitsbaum lassen und erwähnen. Am Ende einer Antwort kurz sagen, was hier geändert wurde.
 
-**Aktueller Stand** (2026-11-17): Schritte 1–2 erledigt. Nächster Schritt: 3 (`SeoService`, `sitemap.xml`, `robots.txt`), noch nicht begonnen, wartet auf Freigabe des Users. Vorbereitet sind die Routendaten (`titleKey`, `descriptionKey`, `seo.*`) und die Basis-URL in `site.config.ts`.
+**Aktueller Stand** (2026-12-02): Schritte 1–3 erledigt. Nächster Schritt: 4 (Shared-UI), wartet auf Freigabe des Users.
 
 **Zurückgestellt / Notizen**
+- 2026-12-02 SEO: `SeoService` hängt über eine eigene `TitleStrategy` am Router (`core/seo/provide-seo.ts`), Seiten müssen nichts aufrufen. `sitemap.xml`, `robots.txt` und `404.html` erzeugt `scripts/postbuild-seo.mjs` nach `npm run build` aus den vorgerenderten Seiten (Canonical/hreflang/noindex). Nur `npm run build` löst es aus, nicht `ng build`. `sitemapPriority` wurde entfernt: Google ignoriert `<priority>`, und die Routen lassen sich in Node nicht ohne Angular-Compiler importieren. `/` (Sprachauswahl) ist `noindex`. Kanonische URLs ohne abschliessenden Slash. JSON-LD `TouristTrip` je Expedition folgt mit den Expeditionsdaten (Schritt 5/6, über `SeoService.setStructuredData`). Das Share-Bild `/og-image.jpg` fehlt noch (Offener Punkt 2).
 - 2026-11-26 Logo: Der Auftraggeber hat ein transparentes PNG (511×511) geliefert, es liegt als Quelle in `design/logo/andespeak-logo.png`. Die Dateien `public/images/logo-{80,160,240}.webp` werden daraus erzeugt (`design/logo/export-logo.cjs`). Das alte JPG mit dem Zuschnitt ist entfernt. Ein SVG wäre noch schöner, ist aber nicht nötig. Die Favicons (`public/favicon.ico`, `icon-192.png`, `apple-touch-icon.png`) entstehen ebenfalls aus dem PNG (`design/logo/export-favicons.cjs`). Bei 16/32 px ist das ganze Siegel kaum lesbar. Eine vereinfachte Variante (nur Berg/Kondor) ist möglich, falls gewünscht.
 
 ## Do / Don't
@@ -194,4 +195,4 @@ Regeln: knapp, mit Datum (JJJJ-MM-TT), nur Projektwissen, das nicht schon aus Co
 3. Endgültige Kontaktdaten, Impressum und Datenschutz (Schweizer DSG, ggf. DSGVO).
 4. Echte Farben und Schriften aus dem Design (Tokens anpassen).
 5. Übersetzer/Prüfung für EN und ES.
-6. Hosting, das Prerendering/SSR unterstützt.
+6. Hosting, das Prerendering/SSR unterstützt. Anforderungen: `404.html` mit Status 404 für unbekannte Pfade, `/x/` per 301 auf `/x` (ohne Slash), idealerweise `/` per 301 auf `/de`.
