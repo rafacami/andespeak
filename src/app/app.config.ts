@@ -13,6 +13,7 @@ import {
 import { PAGES, routes } from './app.routes';
 import { provideI18n } from './core/i18n/provide-i18n';
 import { PAGE_ROUTES } from './core/routing/app-route-data';
+import { provideSeo } from './core/seo/provide-seo';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -26,6 +27,7 @@ export const appConfig: ApplicationConfig = {
     ),
     provideClientHydration(withEventReplay()),
     provideI18n(),
+    provideSeo(),
     { provide: PAGE_ROUTES, useValue: PAGES },
   ],
 };

@@ -14,7 +14,6 @@ export interface AppRouteData {
   seo?: {
     ogImage?: string;
     noindex?: boolean;
-    sitemapPriority?: number;
     schema?: 'organization' | 'trip';
   };
 }

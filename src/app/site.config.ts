@@ -11,6 +11,8 @@ export interface SiteLogo {
   readonly src: string;
   /** Varianten für hochauflösende Displays, z. B. `/a.webp 1x, /b.webp 2x` */
   readonly srcset?: string;
+  /** Grosse Variante (≥ 112 px) für strukturierte Daten (JSON-LD `logo`) */
+  readonly largeSrc?: string;
   readonly width: number;
   readonly height: number;
 }
@@ -59,6 +61,7 @@ export const SITE_CONFIG: SiteConfig = {
   logo: {
     src: '/images/logo-80.webp',
     srcset: '/images/logo-80.webp 1x, /images/logo-160.webp 2x, /images/logo-240.webp 3x',
+    largeSrc: '/images/logo-240.webp',
     width: 80,
     height: 80,
   },

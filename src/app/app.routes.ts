@@ -31,7 +31,7 @@ export const PAGES: AppRoute[] = [
       titleKey: 'home.title',
       descriptionKey: 'home.description',
       hero: { titleKey: 'home.hero.title', subtitleKey: 'home.hero.subtitle' },
-      seo: { sitemapPriority: 1, schema: 'organization' },
+      seo: { schema: 'organization' },
     } satisfies AppRouteData,
   },
   {
@@ -41,7 +41,7 @@ export const PAGES: AppRoute[] = [
       titleKey: 'expeditions.title',
       descriptionKey: 'expeditions.description',
       nav: { labelKey: 'nav.expeditions', order: 10, area: 'main' },
-      seo: { sitemapPriority: 0.9, schema: 'trip' },
+      seo: { schema: 'trip' },
     } satisfies AppRouteData,
   },
   {
@@ -51,7 +51,6 @@ export const PAGES: AppRoute[] = [
       titleKey: 'certification.title',
       descriptionKey: 'certification.description',
       nav: { labelKey: 'nav.certification', order: 20, area: 'main' },
-      seo: { sitemapPriority: 0.7 },
     } satisfies AppRouteData,
   },
   {
@@ -62,7 +61,6 @@ export const PAGES: AppRoute[] = [
       descriptionKey: 'about.description',
       nav: { labelKey: 'nav.about', order: 30, area: 'main' },
       hero: { titleKey: 'about.hero.title', subtitleKey: 'about.hero.subtitle' },
-      seo: { sitemapPriority: 0.6 },
     } satisfies AppRouteData,
   },
   {
@@ -73,7 +71,6 @@ export const PAGES: AppRoute[] = [
       descriptionKey: 'contact.description',
       nav: { labelKey: 'nav.contact', order: 40, area: 'main' },
       hero: { titleKey: 'contact.hero.title', subtitleKey: 'contact.hero.subtitle' },
-      seo: { sitemapPriority: 0.8 },
     } satisfies AppRouteData,
   },
   {
@@ -83,7 +80,6 @@ export const PAGES: AppRoute[] = [
       titleKey: 'imprint.title',
       descriptionKey: 'imprint.description',
       nav: { labelKey: 'nav.imprint', order: 10, area: 'footer' },
-      seo: { sitemapPriority: 0.2 },
     } satisfies AppRouteData,
   },
   {
@@ -93,7 +89,6 @@ export const PAGES: AppRoute[] = [
       titleKey: 'privacy.title',
       descriptionKey: 'privacy.description',
       nav: { labelKey: 'nav.privacy', order: 20, area: 'footer' },
-      seo: { sitemapPriority: 0.2 },
     } satisfies AppRouteData,
   },
   NOT_FOUND_PAGE,
@@ -106,6 +101,12 @@ export const routes: Routes = [
     pathMatch: 'full',
     loadComponent: () => import('./features/language-redirect/language-redirect.page'),
     resolve: { lang: langResolver },
+    // Sprachauswahl ohne eigenen Inhalt: nicht indexieren (Canonical liegt auf /de, /en, /es)
+    data: {
+      titleKey: 'home.title',
+      descriptionKey: 'home.description',
+      seo: { noindex: true },
+    } satisfies AppRouteData,
   },
   {
     path: ':lang',
