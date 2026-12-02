@@ -1,0 +1,62 @@
+@use 'breakpoints' as bp;
+
+.layout {
+  display: grid;
+  gap: var(--space-5);
+}
+
+// Platzhalter für das Foto, gleiches Seitenverhältnis wie das spätere Bild
+.photo {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-md);
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--color-primary) 70%, var(--color-bg)),
+    var(--color-primary)
+  );
+}
+
+.content {
+  container-type: inline-size;
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+}
+
+.badges {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.cta {
+  inline-size: 100%;
+}
+
+// Badges nebeneinander erst, wenn die Textspalte selbst breit genug ist
+@include bp.container-up(sm) {
+  .badges {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@include bp.up(sm) {
+  .cta {
+    inline-size: auto;
+    justify-self: start;
+  }
+}
+
+@include bp.up(md) {
+  .layout {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: start;
+  }
+
+  .photo {
+    aspect-ratio: 4 / 5;
+    position: sticky;
+    inset-block-start: calc(var(--logo-size-lg) + var(--space-5));
+  }
+}

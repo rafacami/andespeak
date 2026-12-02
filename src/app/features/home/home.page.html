@@ -1,0 +1,77 @@
+<section class="hero" aria-labelledby="home-title">
+  <div class="container hero__text">
+    @if (hero; as h) {
+      <h1 id="home-title" class="hero__title">{{ h.titleKey | transloco }}</h1>
+      @if (h.subtitleKey; as sub) {
+        <p class="hero__subtitle">{{ sub | transloco }}</p>
+      }
+    }
+    <p class="hero__lead">{{ 'home.hero.text' | transloco }}</p>
+    <a apButton [routerLink]="RouteKey.Expeditions | apLink">{{ 'home.hero.cta' | transloco }}</a>
+  </div>
+
+  <!-- TODO(content): echtes Foto (Chimborazo/Cotopaxi) statt Illustration -->
+  <svg
+    class="hero__visual"
+    viewBox="0 0 1200 360"
+    preserveAspectRatio="xMidYMax slice"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <rect class="hero__band" x="0" y="170" width="1200" height="190" />
+    <path
+      class="hero__mountain"
+      d="M0 360 150 330l180-80 170-130q100-50 200 0l170 130 180 80 150 30z"
+    />
+    <path
+      class="hero__snow"
+      d="M500 120q100-50 200 0l42 32-42-12-40 25-40-25-40 30-40-30-40 15-40-25z"
+    />
+  </svg>
+</section>
+
+<section class="section container" aria-labelledby="home-expeditions">
+  <ap-section-heading headingId="home-expeditions">{{
+    'home.expeditions.heading' | transloco
+  }}</ap-section-heading>
+
+  @let state = expeditions();
+  @if (state.status === 'loading') {
+    <ap-status-message kind="loading">{{ 'expeditions.loading' | transloco }}</ap-status-message>
+  } @else if (state.status === 'error') {
+    <ap-status-message kind="error">{{ 'expeditions.error' | transloco }}</ap-status-message>
+  } @else if (state.value.length === 0) {
+    <ap-status-message kind="empty">{{ 'expeditions.empty' | transloco }}</ap-status-message>
+  } @else {
+    <ul role="list" class="cards">
+      @for (x of state.value; track x.slug) {
+        <li><ap-expedition-card [expedition]="x" [headingLevel]="3" /></li>
+      }
+    </ul>
+  }
+
+  <p class="more">
+    <a class="text-link" [routerLink]="RouteKey.Expeditions | apLink">{{
+      'home.expeditions.all' | transloco
+    }}</a>
+  </p>
+</section>
+
+<section class="section values" aria-labelledby="home-values">
+  <div class="container">
+    <ap-section-heading headingId="home-values">{{
+      'home.values.heading' | transloco
+    }}</ap-section-heading>
+    <ul role="list" class="values__list">
+      @for (v of values; track v.key) {
+        <li>
+          <ap-value-item
+            [icon]="v.icon"
+            [title]="'home.values.' + v.key + '.title' | transloco"
+            [subtitle]="'home.values.' + v.key + '.subtitle' | transloco"
+          />
+        </li>
+      }
+    </ul>
+  </div>
+</section>

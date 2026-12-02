@@ -1,0 +1,35 @@
+<div class="container section layout">
+  <!-- TODO(content): Foto «Bergführer auf Gletscher» -->
+  <div class="photo" aria-hidden="true">
+    <ap-icon name="helmet" size="xl" />
+  </div>
+
+  <div class="content">
+    <h1>{{ 'certification.heading' | transloco }}</h1>
+    <div class="prose">
+      <p>{{ 'certification.p1' | transloco }}</p>
+      <p>{{ 'certification.p2' | transloco }}</p>
+      <p>{{ 'certification.p3' | transloco }}</p>
+    </div>
+
+    <section aria-labelledby="cert-badges">
+      <h2 id="cert-badges" class="visually-hidden">
+        {{ 'certification.badgesHeading' | transloco }}
+      </h2>
+      <ul role="list" class="badges">
+        @for (b of badges; track b) {
+          <li>
+            <ap-cert-badge
+              [title]="'certification.' + b + '.title' | transloco"
+              [description]="'certification.' + b + '.text' | transloco"
+            />
+          </li>
+        }
+      </ul>
+    </section>
+
+    <a apButton class="cta" [routerLink]="RouteKey.Contact | apLink">{{
+      'certification.cta' | transloco
+    }}</a>
+  </div>
+</div>

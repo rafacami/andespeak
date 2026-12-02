@@ -8,7 +8,8 @@
   "ui": {
     "expedition": {
       "highlights": "Aspectos destacados",
-      "factsheet": "Ficha técnica (PDF)"
+      "factsheet": "Ficha técnica (PDF)",
+      "inquire": "Consultar ahora"
     }
   },
   "validation": {
@@ -50,18 +51,65 @@
     "description": "Expediciones privadas al Cotopaxi y al Chimborazo en Ecuador. En la fecha que usted elija, con guías locales UIAGM/ASEGUIM y asesoría personal desde Suiza.",
     "hero": {
       "title": "Alta montaña en los Andes",
-      "subtitle": "High Altitude Expeditions Ecuador"
+      "subtitle": "High Altitude Expeditions Ecuador",
+      "text": "Su fecha preferida, su expedición privada: guiada profesionalmente por guías de montaña locales UIAGM/ASEGUIM.",
+      "cta": "Ver expediciones"
+    },
+    "expeditions": {
+      "heading": "Nuestras expediciones",
+      "all": "Todas las expediciones"
+    },
+    "values": {
+      "heading": "¿Por qué Andespeak?",
+      "flexibility": {
+        "title": "Máxima flexibilidad",
+        "subtitle": "Fechas a su elección"
+      },
+      "expertise": {
+        "title": "Experiencia local",
+        "subtitle": "Guías certificados"
+      },
+      "care": {
+        "title": "Atención individual",
+        "subtitle": "Asesoramiento personal"
+      }
     }
   },
   "expeditions": {
     "title": "Expediciones Ecuador: Cotopaxi y Chimborazo – Andespeak",
     "description": "Cotopaxi Classic (5897 m, 7 días) y Chimborazo Classic (6263 m, 6 días): expediciones privadas a la cumbre con guías de montaña certificados.",
-    "heading": "Nuestras expediciones de alta montaña"
+    "heading": "Nuestras expediciones de alta montaña",
+    "intro": "Expediciones privadas a la cumbre de dos de los volcanes más conocidos de Ecuador, en las fechas que usted elija y con guías de montaña locales.",
+    "loading": "Cargando expediciones …",
+    "error": "No se pudieron cargar las expediciones. Por favor, inténtelo de nuevo más tarde.",
+    "empty": "Actualmente no hay expediciones publicadas. Con gusto planificamos una expedición a su medida.",
+    "individual": {
+      "title": "Su expedición a medida",
+      "text": "¿Tiene otros planes, un calendario propio o desea combinar varias cumbres? Organizamos su expedición según sus deseos.",
+      "cta": "Enviar una consulta personalizada"
+    },
+    "guides": {
+      "text": "Todas las expediciones están dirigidas por guías de montaña certificados.",
+      "link": "Más sobre nuestros guías"
+    }
   },
   "certification": {
     "title": "Guías de montaña certificados en Ecuador – Andespeak",
     "description": "Nuestros guías de montaña cuentan con certificación IFMGA/UIAGM y ASEGUIM. Así garantizamos seguridad y altos estándares en cada expedición.",
-    "heading": "Nuestros guías: profesionalidad con certificación internacional"
+    "heading": "Nuestros guías: profesionalidad con certificación internacional",
+    "p1": "Su seguridad es nuestra máxima prioridad. Por eso, en Andespeak Expeditions trabajamos exclusivamente con guías de montaña profesionales y altamente cualificados.",
+    "p2": "Nuestros guías cuentan con la licencia de la IFMGA/UIAGM, reconocida internacionalmente (International Federation of Mountain Guides Associations, en francés Union Internationale des Associations de Guides de Montagne), así como con la certificación de la ASEGUIM (Asociación Ecuatoriana de Guías de Montaña).",
+    "p3": "Estas formaciones representan altos estándares en seguridad, escalada en hielo, técnicas de rescate y gestión de riesgos, en cada expedición.",
+    "badgesHeading": "Certificaciones de nuestros guías",
+    "ifmga": {
+      "title": "IFMGA / UIAGM",
+      "text": "Estándar internacional para guías de montaña con formación exigente"
+    },
+    "aseguim": {
+      "title": "ASEGUIM",
+      "text": "Asociación de guías de montaña de Ecuador con experiencia local"
+    },
+    "cta": "Conozca nuestros estándares"
   },
   "about": {
     "title": "Quiénes somos: su socio para los Andes – Andespeak",
@@ -69,6 +117,19 @@
     "hero": {
       "title": "Detrás de Andespeak: pasión por los Andes",
       "subtitle": "Somos su puente local hacia sus sueños en la montaña"
+    },
+    "p1": "Andespeak Expeditions nació de la convicción de que los Andes se viven mejor con experiencia local y mucho espacio para los deseos personales. Nuestro objetivo no es ofrecerle una expedición cualquiera, sino una aventura hecha a su medida.",
+    "p2": "Nuestros guías de montaña locales certificados (UIAGM/ASEGUIM) son el corazón de nuestro trabajo: le acompañan con seguridad en la montaña, comparten su conocimiento del país y su cultura, y hacen posibles experiencias auténticas.",
+    "p3": "Apostamos por la flexibilidad (su fecha preferida es nuestro programa) y por una atención personal desde su primera consulta.",
+    "tiles": {
+      "heading": "Lo que nos distingue",
+      "expertise": "Experiencia local",
+      "care": "Atención individual",
+      "authentic": "Experiencias auténticas"
+    },
+    "links": {
+      "certification": "Más sobre nuestros guías certificados",
+      "contact": "Contáctenos"
     }
   },
   "contact": {
@@ -77,17 +138,72 @@
     "hero": {
       "title": "Su expedición empieza aquí: contacto",
       "subtitle": "Le asesoramos de forma personal e individual para su aventura en la montaña"
+    },
+    "intro": {
+      "p1": "Nos alegra saber de usted y planificar juntos su aventura en los Andes. Ya tenga preguntas sobre el Cotopaxi Classic, el Chimborazo Classic o una expedición a medida, le asesoramos con experiencia local.",
+      "p2": "Su fecha preferida es nuestro programa. Le asesoramos de forma personal y transparente sobre todas las cuestiones logísticas y técnicas.",
+      "p3": "Simplemente rellene el formulario o contáctenos directamente. Le responderemos en un plazo de 24 horas."
+    },
+    "form": {
+      "heading": "Formulario de consulta",
+      "firstName": "Nombre",
+      "lastName": "Apellido",
+      "email": "Correo electrónico",
+      "phone": "Teléfono (opcional)",
+      "message": "Su mensaje",
+      "interest": "Expedición deseada",
+      "interestNone": "Seleccione (opcional)",
+      "interestIndividual": "A medida",
+      "privacyBefore": "He leído la ",
+      "privacyLink": "política de privacidad",
+      "privacyAfter": " y acepto que mis datos se utilicen para responder a mi consulta.",
+      "privacyRequired": "Por favor, confirme que ha leído la política de privacidad.",
+      "honeypot": "Deje este campo vacío",
+      "submit": "Enviar consulta",
+      "sending": "Enviando …",
+      "success": "¡Muchas gracias! Hemos recibido su consulta y le responderemos pronto.",
+      "newRequest": "Enviar otra consulta",
+      "error": "Lamentablemente no se pudo enviar su consulta. Inténtelo de nuevo o escríbanos directamente por correo electrónico."
+    },
+    "cards": {
+      "heading": "Contacto directo",
+      "email": "Correo electrónico",
+      "whatsapp": "WhatsApp/Teléfono",
+      "address": "Dirección postal"
     }
   },
   "imprint": {
     "title": "Aviso legal – Andespeak Expeditions",
     "description": "Aviso legal de Andespeak Expeditions: datos del proveedor, dirección de contacto y personas responsables del contenido de este sitio web.",
-    "heading": "Aviso legal"
+    "heading": "Aviso legal",
+    "provider": "Proveedor",
+    "contact": "Contacto",
+    "pending": "Próximamente se completará la información obligatoria (persona responsable, forma jurídica, número UID)."
   },
   "privacy": {
     "title": "Política de privacidad – Andespeak Expeditions",
     "description": "Política de privacidad de Andespeak Expeditions: qué datos tratamos cuando visita este sitio web o nos envía una solicitud y qué derechos tiene.",
-    "heading": "Política de privacidad"
+    "heading": "Política de privacidad",
+    "intro": "Tratamos datos personales solo en la medida necesaria para operar este sitio web y responder a sus consultas. Esta declaración se rige por la Ley Federal suiza de Protección de Datos (LPD).",
+    "controller": {
+      "title": "Responsable del tratamiento"
+    },
+    "contactForm": {
+      "title": "Formulario de contacto, correo electrónico y WhatsApp",
+      "text": "Cuando nos contacta mediante el formulario, por correo electrónico o por WhatsApp, utilizamos sus datos (nombre, correo electrónico, opcionalmente teléfono y su mensaje) exclusivamente para tramitar su consulta."
+    },
+    "cookies": {
+      "title": "Cookies y seguimiento",
+      "text": "Este sitio web no utiliza cookies ni servicios de análisis o seguimiento. Las fuentes se cargan desde nuestro propio servidor, no desde terceros."
+    },
+    "hosting": {
+      "title": "Alojamiento",
+      "text": "Próximamente se publicará información sobre el alojamiento y los registros del servidor."
+    },
+    "rights": {
+      "title": "Sus derechos",
+      "text": "Puede solicitar en cualquier momento información sobre sus datos personales que conservamos, así como su rectificación o supresión. Para ello, contáctenos en la dirección indicada arriba."
+    }
   },
   "notFound": {
     "title": "Página no encontrada – Andespeak Expeditions",

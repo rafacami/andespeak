@@ -1,0 +1,73 @@
+@use 'breakpoints' as bp;
+
+.hero {
+  display: grid;
+  background: linear-gradient(var(--color-bg), var(--color-surface));
+}
+
+.hero__text {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  padding-block: var(--space-section) var(--space-4);
+  text-align: center;
+}
+
+.hero__subtitle {
+  font-size: var(--fs-h2);
+  line-height: var(--lh-tight);
+}
+
+.hero__lead {
+  max-inline-size: var(--measure);
+  font-size: var(--fs-h3);
+}
+
+.hero__visual {
+  inline-size: 100%;
+  block-size: clamp(9rem, 4rem + 22vw, 22rem);
+}
+
+.hero__band {
+  fill: var(--color-primary);
+}
+
+.hero__mountain {
+  fill: color-mix(in srgb, var(--color-accent) 55%, var(--color-primary));
+}
+
+.hero__snow {
+  fill: var(--color-surface);
+}
+
+.cards {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.more {
+  margin-block-start: var(--space-4);
+  text-align: center;
+}
+
+.values {
+  background: var(--color-surface);
+  border-block: var(--border-card);
+}
+
+.values__list {
+  display: grid;
+  gap: var(--space-5);
+}
+
+@include bp.up(md) {
+  .values__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@include bp.up(lg) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

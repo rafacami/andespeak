@@ -1,0 +1,33 @@
+<ap-page-hero />
+
+<div class="container section layout" [class.layout--photos]="photos.length">
+  @if (photos.length) {
+    <ap-photo-grid [images]="photos" />
+  }
+  <div class="prose">
+    <p>{{ 'about.p1' | transloco }}</p>
+    <p>{{ 'about.p2' | transloco }}</p>
+    <p>{{ 'about.p3' | transloco }}</p>
+  </div>
+</div>
+
+<section class="section tiles" aria-labelledby="about-tiles">
+  <div class="container">
+    <ap-section-heading headingId="about-tiles">{{
+      'about.tiles.heading' | transloco
+    }}</ap-section-heading>
+    <ul role="list" class="tiles__list">
+      @for (t of tiles; track t.key) {
+        <li><ap-feature-tile [icon]="t.icon" [title]="'about.tiles.' + t.key | transloco" /></li>
+      }
+    </ul>
+    <div class="links">
+      <a class="text-link" [routerLink]="RouteKey.Certification | apLink">{{
+        'about.links.certification' | transloco
+      }}</a>
+      <a apButton [routerLink]="RouteKey.Contact | apLink">{{
+        'about.links.contact' | transloco
+      }}</a>
+    </div>
+  </div>
+</section>

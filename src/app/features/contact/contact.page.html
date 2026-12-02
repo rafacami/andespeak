@@ -1,0 +1,166 @@
+<ap-page-hero />
+
+<div class="container section layout">
+  <div class="prose intro">
+    <p>{{ 'contact.intro.p1' | transloco }}</p>
+    <p>{{ 'contact.intro.p2' | transloco }}</p>
+    <p class="intro__strong">{{ 'contact.intro.p3' | transloco }}</p>
+  </div>
+
+  <section class="form-area" aria-labelledby="contact-form-title">
+    <h2 id="contact-form-title" class="visually-hidden">
+      {{ 'contact.form.heading' | transloco }}
+    </h2>
+
+    @if (state() === 'success') {
+      <ap-status-message id="contact-status" kind="success" tabindex="-1">
+        <p>{{ 'contact.form.success' | transloco }}</p>
+        <button apButton type="button" class="again" (click)="startOver()">
+          {{ 'contact.form.newRequest' | transloco }}
+        </button>
+      </ap-status-message>
+    } @else {
+      <form class="form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <ap-form-field [label]="'contact.form.firstName' | transloco">
+          <input
+            apFieldControl
+            type="text"
+            formControlName="firstName"
+            autocomplete="given-name"
+            required
+            [maxlength]="limits.name"
+          />
+        </ap-form-field>
+        <ap-form-field [label]="'contact.form.lastName' | transloco">
+          <input
+            apFieldControl
+            type="text"
+            formControlName="lastName"
+            autocomplete="family-name"
+            required
+            [maxlength]="limits.name"
+          />
+        </ap-form-field>
+        <ap-form-field [label]="'contact.form.email' | transloco">
+          <input
+            apFieldControl
+            type="email"
+            formControlName="email"
+            autocomplete="email"
+            required
+            [maxlength]="limits.email"
+          />
+        </ap-form-field>
+        <ap-form-field [label]="'contact.form.phone' | transloco">
+          <input
+            apFieldControl
+            type="tel"
+            formControlName="phone"
+            autocomplete="tel"
+            [maxlength]="limits.phone"
+          />
+        </ap-form-field>
+        <ap-form-field class="form__wide" [label]="'contact.form.message' | transloco">
+          <textarea
+            apFieldControl
+            formControlName="message"
+            rows="6"
+            required
+            [maxlength]="limits.message"
+          ></textarea>
+        </ap-form-field>
+        <ap-form-field class="form__wide" [label]="'contact.form.interest' | transloco">
+          <select apFieldControl formControlName="interest">
+            <option value="">{{ 'contact.form.interestNone' | transloco }}</option>
+            @for (x of options(); track x.slug) {
+              <option [value]="x.slug">{{ x.name }}</option>
+            }
+            <option [value]="individual">
+              {{ 'contact.form.interestIndividual' | transloco }}
+            </option>
+          </select>
+        </ap-form-field>
+
+        <!-- Honeypot: für Menschen verborgen, nicht im Tab-Fluss -->
+        <div class="hp" aria-hidden="true">
+          <label for="contact-website">{{ 'contact.form.honeypot' | transloco }}</label>
+          <input
+            id="contact-website"
+            type="text"
+            formControlName="website"
+            tabindex="-1"
+            autocomplete="off"
+          />
+        </div>
+
+        <ap-checkbox-field class="form__wide">
+          <input
+            apFieldControl
+            type="checkbox"
+            formControlName="privacy"
+            required
+            [apFieldMessages]="privacyMessages"
+          />
+          {{ 'contact.form.privacyBefore' | transloco
+          }}<a [routerLink]="RouteKey.Privacy | apLink" target="_blank">{{
+            'contact.form.privacyLink' | transloco
+          }}</a
+          >{{ 'contact.form.privacyAfter' | transloco }}
+        </ap-checkbox-field>
+
+        @if (state() === 'error') {
+          <ap-status-message id="contact-status" class="form__wide" kind="error" tabindex="-1">
+            {{ 'contact.form.error' | transloco }}
+          </ap-status-message>
+        }
+
+        <button
+          apButton
+          type="submit"
+          variant="accent"
+          class="form__wide"
+          [block]="true"
+          [disabled]="state() === 'sending'"
+        >
+          {{ (state() === 'sending' ? 'contact.form.sending' : 'contact.form.submit') | transloco }}
+        </button>
+      </form>
+    }
+  </section>
+</div>
+
+<section class="section cards-area" aria-labelledby="contact-cards">
+  <div class="container">
+    <ap-section-heading headingId="contact-cards">{{
+      'contact.cards.heading' | transloco
+    }}</ap-section-heading>
+    <ul role="list" class="cards">
+      <li>
+        <ap-contact-info-card
+          [icons]="['mail']"
+          [title]="'contact.cards.email' | transloco"
+          [href]="'mailto:' + site.contact.email"
+          >{{ site.contact.email }}</ap-contact-info-card
+        >
+      </li>
+      <li>
+        <ap-contact-info-card
+          [icons]="['phone', 'whatsapp']"
+          [title]="'contact.cards.whatsapp' | transloco"
+          [href]="'https://wa.me/' + site.contact.whatsapp"
+          [external]="true"
+          >{{ site.contact.phone }}</ap-contact-info-card
+        >
+      </li>
+      <li>
+        <ap-contact-info-card [icons]="['building']" [title]="'contact.cards.address' | transloco">
+          <address>
+            {{ site.contact.address.street }}<br />
+            {{ site.contact.address.postalCode }} {{ site.contact.address.city }}<br />
+            {{ site.contact.address.countryCode | apRegion }}
+          </address>
+        </ap-contact-info-card>
+      </li>
+    </ul>
+  </div>
+</section>

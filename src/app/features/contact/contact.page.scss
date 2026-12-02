@@ -1,0 +1,66 @@
+@use 'breakpoints' as bp;
+
+.layout {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.intro__strong {
+  font-weight: var(--fw-bold);
+}
+
+.form {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.again {
+  justify-self: start;
+}
+
+// Honeypot ausserhalb des sichtbaren Bereichs (nicht display:none, das erkennen manche Bots)
+.hp {
+  position: absolute;
+  inset-inline-start: -100vw;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+}
+
+.cards-area {
+  padding-block-start: 0;
+}
+
+.cards {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.cards > li {
+  display: grid;
+}
+
+address {
+  font-style: normal;
+}
+
+@include bp.up(sm) {
+  .form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .form__wide {
+    grid-column: 1 / -1;
+  }
+}
+
+@include bp.up(lg) {
+  .cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .layout {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: start;
+  }
+}

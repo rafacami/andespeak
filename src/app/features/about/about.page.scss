@@ -1,0 +1,40 @@
+@use 'breakpoints' as bp;
+
+.layout {
+  display: grid;
+  gap: var(--space-5);
+  justify-items: center;
+}
+
+.tiles {
+  padding-block-start: 0;
+}
+
+.tiles__list {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.tiles__list > li {
+  display: grid;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3) var(--space-5);
+  margin-block-start: var(--space-5);
+}
+
+@include bp.up(md) {
+  .layout--photos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+  }
+
+  .tiles__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

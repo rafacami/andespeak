@@ -1,0 +1,36 @@
+<div class="container section page">
+  <header class="intro">
+    <h1>{{ 'expeditions.heading' | transloco }}</h1>
+    <p class="lead">{{ 'expeditions.intro' | transloco }}</p>
+  </header>
+
+  @let state = expeditions();
+  @if (state.status === 'loading') {
+    <ap-status-message kind="loading">{{ 'expeditions.loading' | transloco }}</ap-status-message>
+  } @else if (state.status === 'error') {
+    <ap-status-message kind="error">{{ 'expeditions.error' | transloco }}</ap-status-message>
+  } @else if (state.value.length === 0) {
+    <ap-status-message kind="empty">{{ 'expeditions.empty' | transloco }}</ap-status-message>
+  } @else {
+    <ul role="list" class="cards">
+      @for (x of state.value; track x.slug) {
+        <li><ap-expedition-card [expedition]="x" [priority]="$first" /></li>
+      }
+    </ul>
+  }
+
+  <ap-card class="individual">
+    <h2 class="individual__title">{{ 'expeditions.individual.title' | transloco }}</h2>
+    <p>{{ 'expeditions.individual.text' | transloco }}</p>
+    <a apButton [routerLink]="RouteKey.Contact | apLink" [queryParams]="individual">{{
+      'expeditions.individual.cta' | transloco
+    }}</a>
+  </ap-card>
+
+  <p class="guides">
+    {{ 'expeditions.guides.text' | transloco }}
+    <a class="text-link" [routerLink]="RouteKey.Certification | apLink">{{
+      'expeditions.guides.link' | transloco
+    }}</a>
+  </p>
+</div>

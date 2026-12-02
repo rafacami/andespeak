@@ -1,0 +1,36 @@
+.page {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.intro {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: center;
+  text-align: center;
+
+  .lead {
+    max-inline-size: var(--measure);
+  }
+}
+
+.cards {
+  display: grid;
+  gap: var(--space-4);
+  inline-size: 100%;
+  max-inline-size: var(--container-narrow);
+  margin-inline: auto;
+}
+
+.individual {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+  inline-size: 100%;
+  max-inline-size: var(--container-narrow);
+  margin-inline: auto;
+}
+
+.guides {
+  text-align: center;
+}
