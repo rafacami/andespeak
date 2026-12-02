@@ -7,33 +7,39 @@
       }
     }
     <p class="hero__lead">{{ 'home.hero.text' | transloco }}</p>
-    <a apButton [routerLink]="RouteKey.Expeditions | apLink">{{ 'home.hero.cta' | transloco }}</a>
   </div>
 
-  <!-- TODO(content): echtes Foto (Chimborazo/Cotopaxi) statt Illustration -->
-  <svg
-    class="hero__visual"
-    viewBox="0 0 1200 360"
-    preserveAspectRatio="xMidYMax slice"
-    aria-hidden="true"
-    focusable="false"
-  >
-    <rect class="hero__band" x="0" y="170" width="1200" height="190" />
-    <path
-      class="hero__mountain"
-      d="M0 360 150 330l180-80 170-130q100-50 200 0l170 130 180 80 150 30z"
+  <picture class="hero__visual">
+    @for (s of heroImage.sources; track s.srcset) {
+      <source
+        [attr.media]="s.media ?? null"
+        [attr.type]="s.type"
+        [attr.srcset]="s.srcset"
+        [attr.sizes]="heroImage.sizes"
+      />
+    }
+    <img
+      class="hero__img"
+      [src]="heroImage.src"
+      [width]="heroImage.width"
+      [height]="heroImage.height"
+      alt=""
+      fetchpriority="high"
     />
-    <path
-      class="hero__snow"
-      d="M500 120q100-50 200 0l42 32-42-12-40 25-40-25-40 30-40-30-40 15-40-25z"
-    />
-  </svg>
+  </picture>
+
+  <div class="hero__action">
+    <a apButton class="hero__cta" [routerLink]="RouteKey.Expeditions | apLink">{{
+      'home.hero.cta' | transloco
+    }}</a>
+  </div>
 </section>
 
-<section class="section container" aria-labelledby="home-expeditions">
-  <ap-section-heading headingId="home-expeditions">{{
-    'home.expeditions.heading' | transloco
-  }}</ap-section-heading>
+<section class="section container expeditions" aria-labelledby="home-expeditions">
+  <!-- Im Mockup ohne sichtbare Überschrift: die Karten überlappen den Hero. Für Screenreader bleibt die H2. -->
+  <h2 id="home-expeditions" class="visually-hidden">
+    {{ 'home.expeditions.heading' | transloco }}
+  </h2>
 
   @let state = expeditions();
   @if (state.status === 'loading') {

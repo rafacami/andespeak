@@ -1,15 +1,33 @@
 @use 'breakpoints' as bp;
 
+:host {
+  --hero-cards-overlap: clamp(3rem, 1rem + 8vw, 8rem); // Karten ragen ins Foto
+}
+
+// Hero wie im Mockup: Text auf Creme, darunter das Bergfoto, dessen Marine-Himmel nach oben
+// in die Creme ausläuft (Verlauf Creme → Marine). Der Gipfel ragt leicht unter den Text,
+// der Button steht auf dem Foto, die Expeditionskarten überlappen den unteren Rand.
 .hero {
+  --hero-overlap: clamp(1.5rem, 0.5rem + 4vw, 4.5rem); // Foto schiebt sich unter den Text
+  --hero-fade: 35%; // bis hier läuft der Himmel aus der Creme ein
+  --hero-cta-offset: clamp(4.5rem, 2rem + 8vw, 10rem); // Button ab Oberkante Foto
+
   display: grid;
-  background: linear-gradient(var(--color-bg), var(--color-surface));
+  grid-template-areas:
+    'text'
+    'visual';
+  background: var(--color-bg);
+  overflow: clip;
 }
 
 .hero__text {
+  grid-area: text;
+  position: relative;
+  z-index: 1;
   display: grid;
   justify-items: center;
   gap: var(--space-3);
-  padding-block: var(--space-section) var(--space-4);
+  padding-block-start: var(--space-section);
   text-align: center;
 }
 
@@ -21,23 +39,64 @@
 .hero__lead {
   max-inline-size: var(--measure);
   font-size: var(--fs-h3);
+  line-height: var(--lh-tight);
 }
 
 .hero__visual {
+  grid-area: visual;
+  display: block;
+  margin-block-start: calc(-1 * var(--hero-overlap));
+  aspect-ratio: 1; // mobil: Ausschnitt 4:5 unten beschnitten, Gipfel bleibt mittig sichtbar
+  background: var(--color-bg);
+}
+
+.hero__img {
+  display: block;
   inline-size: 100%;
-  block-size: clamp(9rem, 4rem + 22vw, 22rem);
+  block-size: 100%;
+  object-fit: cover;
+  object-position: 50% 100%;
+  // Unter dem Text bleibt das Foto unsichtbar (reine Creme, voller Kontrast), danach Verlauf.
+  mask-image: linear-gradient(to bottom, transparent var(--hero-overlap), black var(--hero-fade));
 }
 
-.hero__band {
-  fill: var(--color-primary);
+.hero__action {
+  grid-area: visual;
+  position: relative;
+  z-index: 1;
+  align-self: start;
+  justify-self: center;
+  padding-block-start: var(--hero-cta-offset);
+  padding-inline: var(--gutter);
 }
 
-.hero__mountain {
-  fill: color-mix(in srgb, var(--color-accent) 55%, var(--color-primary));
+// Marine auf Marine: heller Rand und Schatten, damit der Button sich vom Himmel abhebt.
+.hero__cta {
+  border-color: color-mix(in srgb, var(--color-on-primary) 45%, transparent);
+  box-shadow: var(--shadow-card);
 }
 
-.hero__snow {
-  fill: var(--color-surface);
+// Karten ragen in den unteren Rand des Fotos (Mockup).
+.expeditions {
+  position: relative;
+  margin-block-start: calc(-1 * var(--hero-cards-overlap));
+  padding-block-start: 0;
+}
+
+@include bp.up(md) {
+  .hero {
+    --hero-fade: 45%;
+  }
+
+  .hero__visual {
+    aspect-ratio: 16 / 9; // ganzer Desktop-Ausschnitt
+  }
+}
+
+@include bp.up(lg) {
+  .hero__visual {
+    aspect-ratio: 2.2; // Himmel oben beschnitten, Gipfel bleibt unter dem Text sichtbar
+  }
 }
 
 .cards {
