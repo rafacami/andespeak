@@ -15,6 +15,7 @@
 }
 
 .xc__img {
+  display: block;
   inline-size: 100%;
   block-size: auto;
   aspect-ratio: 3 / 2; // gestapelt: flacher, damit der Text schneller sichtbar ist

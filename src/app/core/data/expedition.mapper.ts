@@ -25,6 +25,7 @@ export function toExpedition(dto: ExpeditionDto, lang: Lang): Expedition | undef
             width: dto.image.width,
             height: dto.image.height,
             alt: text.imageAlt ?? '',
+            ...(dto.image.sources ? { sources: dto.image.sources } : {}),
           },
         }
       : {}),

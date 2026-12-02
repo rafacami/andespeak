@@ -1,4 +1,3 @@
-import { NgOptimizedImage } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
@@ -17,15 +16,7 @@ import { IconComponent } from '../icon/icon';
  */
 @Component({
   selector: 'ap-expedition-card',
-  imports: [
-    NgOptimizedImage,
-    RouterLink,
-    TranslocoPipe,
-    UnitPipe,
-    LinkPipe,
-    ButtonComponent,
-    IconComponent,
-  ],
+  imports: [RouterLink, TranslocoPipe, UnitPipe, LinkPipe, ButtonComponent, IconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './expedition-card.html',
   styleUrl: './expedition-card.scss',
@@ -37,5 +28,7 @@ export class ExpeditionCardComponent {
   readonly priority = input(false);
 
   protected readonly RouteKey = RouteKey;
+  /** Gestapelt volle Breite, ab md Bild links (ca. 2/5 der Karte). */
+  protected readonly sizes = '(min-width: 768px) 400px, 100vw';
   protected readonly highlightsId = computed(() => `xc-${this.expedition().slug}-highlights`);
 }

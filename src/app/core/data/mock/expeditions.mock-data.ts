@@ -1,9 +1,29 @@
 import type { ExpeditionDto } from '../expedition.dto';
 
 /**
+ * Kartenbild (quadratisch 780×780, Quelle `design/cards/expeditions/`) in AVIF/WebP mit
+ * JPG-Fallback, Dateien in `public/images/expeditions/`.
+ * TODO(content): KI-Bilder durch echte Fotos ersetzen (gleiche Dateinamen und Grössen).
+ */
+function cardImage(name: string): NonNullable<ExpeditionDto['image']> {
+  const widths = [320, 480, 640, 780];
+  const base = `/images/expeditions/expedition-${name}`;
+  const srcset = (ext: string): string => widths.map((w) => `${base}-${w}.${ext} ${w}w`).join(', ');
+  return {
+    url: `${base}-640.jpg`,
+    width: 780,
+    height: 780,
+    sources: [
+      { type: 'image/avif', srcset: srcset('avif') },
+      { type: 'image/webp', srcset: srcset('webp') },
+    ],
+  };
+}
+
+/**
  * Mock-Daten im DTO-Format. Fakten (Höhe, Dauer, Highlights) aus design-system.md.
  * TODO(content): Texte vom Auftraggeber bestätigen lassen, EN/ES sind Entwürfe.
- * TODO(content): Fotos (`image`) und Factsheet-PDFs (`factsheetPath`) fehlen noch.
+ * TODO(content): Factsheet-PDFs (`factsheetPath`) fehlen noch.
  */
 export const EXPEDITIONS_MOCK: readonly ExpeditionDto[] = [
   {
@@ -12,12 +32,14 @@ export const EXPEDITIONS_MOCK: readonly ExpeditionDto[] = [
     sortOrder: 10,
     summitAltitudeMeters: 5897,
     durationDays: 7,
+    image: cardImage('cotopaxi'),
     translations: {
       de: {
         name: 'Cotopaxi Classic',
         summary:
           'Private Gipfelexpedition auf den Cotopaxi mit schrittweiser Akklimatisierung, geführt von zertifizierten lokalen Bergführern.',
         highlights: ['Gipfelsturm', 'Stufen-Akklimatisierung', 'Fünftausender-Einstieg'],
+        imageAlt: 'Schneebedeckter Vulkankegel des Cotopaxi vor dunkelblauem Himmel',
       },
       en: {
         name: 'Cotopaxi Classic',
@@ -28,6 +50,7 @@ export const EXPEDITIONS_MOCK: readonly ExpeditionDto[] = [
           'Step-by-step acclimatisation',
           'Introduction to 5,000 m peaks',
         ],
+        imageAlt: 'Snow-capped volcanic cone of Cotopaxi against a dark blue sky',
       },
       es: {
         name: 'Cotopaxi Classic',
@@ -38,6 +61,7 @@ export const EXPEDITIONS_MOCK: readonly ExpeditionDto[] = [
           'Aclimatación progresiva',
           'Iniciación a los cincomiles',
         ],
+        imageAlt: 'Cono volcánico nevado del Cotopaxi ante un cielo azul oscuro',
       },
     },
   },
@@ -47,24 +71,28 @@ export const EXPEDITIONS_MOCK: readonly ExpeditionDto[] = [
     sortOrder: 20,
     summitAltitudeMeters: 6263,
     durationDays: 6,
+    image: cardImage('chimborazo'),
     translations: {
       de: {
         name: 'Chimborazo Classic',
         summary:
           'Private Gipfelexpedition auf den Chimborazo, den höchsten Berg Ecuadors, geführt von zertifizierten lokalen Bergführern.',
         highlights: ['Höchster Punkt Ecuadors', 'Anspruchsvoller Gipfel', 'Private Gruppenführung'],
+        imageAlt: 'Vergletscherter Gipfel des Chimborazo zwischen Wolken über steiniger Hochebene',
       },
       en: {
         name: 'Chimborazo Classic',
         summary:
           "Private summit expedition to Chimborazo, Ecuador's highest mountain, led by certified local mountain guides.",
         highlights: ['Highest point in Ecuador', 'Demanding summit', 'Private guided group'],
+        imageAlt: 'Glaciated summit of Chimborazo between clouds above a rocky high plateau',
       },
       es: {
         name: 'Chimborazo Classic',
         summary:
           'Expedición privada a la cumbre del Chimborazo, la montaña más alta de Ecuador, guiada por guías de montaña locales certificados.',
         highlights: ['Punto más alto de Ecuador', 'Cumbre exigente', 'Guía privada para su grupo'],
+        imageAlt: 'Cumbre glaciar del Chimborazo entre nubes sobre un altiplano pedregoso',
       },
     },
   },

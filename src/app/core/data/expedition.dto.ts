@@ -11,7 +11,13 @@ export interface ExpeditionDto {
   readonly sortOrder: number;
   readonly summitAltitudeMeters: number;
   readonly durationDays: number;
-  readonly image?: { readonly url: string; readonly width: number; readonly height: number };
+  readonly image?: {
+    readonly url: string;
+    readonly width: number;
+    readonly height: number;
+    /** Weitere Formate/Grössen, z. B. `{ type: 'image/avif', srcset: '/a-320.avif 320w, …' }` */
+    readonly sources?: readonly { readonly type: string; readonly srcset: string }[];
+  };
   readonly factsheetPath?: string;
   /** Texte je Sprachcode; fehlt eine Sprache, gilt die Standardsprache. */
   readonly translations: Readonly<Record<string, ExpeditionTextDto | undefined>>;

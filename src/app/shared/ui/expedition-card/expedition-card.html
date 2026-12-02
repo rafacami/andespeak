@@ -2,16 +2,21 @@
 <article class="xc" [id]="x.slug">
   <div class="xc__media">
     @if (x.image; as img) {
-      <img
-        class="xc__img"
-        [ngSrc]="img.src"
-        [ngSrcset]="img.srcset ?? ''"
-        [width]="img.width"
-        [height]="img.height"
-        [alt]="img.alt"
-        [priority]="priority()"
-        sizes="(min-width: 768px) 280px, 100vw"
-      />
+      <picture>
+        @for (source of img.sources ?? []; track source.type) {
+          <source [attr.type]="source.type" [attr.srcset]="source.srcset" [attr.sizes]="sizes" />
+        }
+        <img
+          class="xc__img"
+          [src]="img.src"
+          [width]="img.width"
+          [height]="img.height"
+          [alt]="img.alt"
+          [attr.loading]="priority() ? null : 'lazy'"
+          [attr.fetchpriority]="priority() ? 'high' : null"
+          decoding="async"
+        />
+      </picture>
     } @else {
       <!-- TODO(content): echtes Foto -->
       <div class="xc__img xc__img--placeholder"><ap-icon name="mountain" size="xl" /></div>
