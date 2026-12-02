@@ -9,8 +9,8 @@
           [attr.aria-current]="link.lang === current() ? 'true' : null"
           [attr.hreflang]="link.lang"
           [attr.lang]="link.lang"
-          [attr.aria-label]="link.name"
-          >{{ link.lang }}</a
+          ><!-- Zugänglicher Name beginnt mit dem sichtbaren Kürzel (WCAG 2.5.3) -->{{ link.lang
+          }}<span class="visually-hidden"> – {{ link.name }}</span></a
         >
       </li>
     }
