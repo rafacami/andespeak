@@ -1,15 +1,15 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { PageHeroComponent } from '../../shared/layout/page-hero/page-hero';
 
 // TODO(content): Platzhalter – Seiteninhalt folgt in Schritt 6.
 @Component({
   selector: 'ap-about-page',
-  imports: [TranslocoPipe],
+  imports: [TranslocoPipe, PageHeroComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
+    <ap-page-hero />
     <section class="container placeholder">
-      <h1>{{ 'about.hero.title' | transloco }}</h1>
-      <p class="lead">{{ 'about.hero.subtitle' | transloco }}</p>
       <p>{{ 'common.placeholder' | transloco }}</p>
     </section>
   `,

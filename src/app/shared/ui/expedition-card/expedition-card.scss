@@ -1,0 +1,61 @@
+@use 'breakpoints' as bp;
+@use 'surfaces';
+
+:host {
+  display: block;
+  container-type: inline-size;
+}
+
+.xc {
+  @include surfaces.card;
+  display: grid;
+  gap: var(--space-4);
+  block-size: 100%;
+  padding: var(--space-3);
+}
+
+.xc__img {
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+
+.xc__img--placeholder {
+  display: grid;
+  place-items: center;
+  background: var(--color-primary);
+}
+
+.xc__body {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+}
+
+.xc__meta {
+  font-size: var(--fs-h3);
+  color: var(--color-text-muted);
+}
+
+.xc__label {
+  font-weight: var(--fw-bold);
+}
+
+.xc__highlights {
+  padding-inline-start: var(--space-4);
+}
+
+.xc__cta {
+  justify-self: start;
+  margin-block-start: var(--space-2);
+}
+
+// Breite Karte: Bild links, Text rechts
+@include bp.container-up(sm) {
+  .xc {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: start;
+  }
+}

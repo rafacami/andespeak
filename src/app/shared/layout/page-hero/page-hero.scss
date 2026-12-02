@@ -1,0 +1,60 @@
+@use 'breakpoints' as bp;
+
+:host {
+  display: block;
+}
+
+.hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-block-size: var(--hero-min-block-size);
+  overflow: hidden;
+  // Himmel: helle Fläche → leicht bläulich, aus den Tokens gemischt
+  background: linear-gradient(
+    var(--color-surface),
+    color-mix(in srgb, var(--color-primary) 18%, var(--color-bg))
+  );
+}
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.hero__far {
+  fill: color-mix(in srgb, var(--color-primary) 30%, var(--color-bg));
+}
+
+.hero__near {
+  fill: color-mix(in srgb, var(--color-accent) 45%, var(--color-bg));
+}
+
+.hero__text {
+  position: relative;
+  display: grid;
+  gap: var(--space-2);
+  padding-block: var(--space-5);
+  text-align: center;
+}
+
+.hero__title {
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-caps);
+  hyphens: auto;
+}
+
+.hero__subtitle {
+  font-size: var(--fs-h3);
+}
+
+// Ab Tablet: Text hebt sich mit leichtem Schein vom Panorama ab
+@include bp.up(md) {
+  .hero__title,
+  .hero__subtitle {
+    text-shadow: 0 0 1em var(--color-surface);
+  }
+}

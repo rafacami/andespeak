@@ -1,0 +1,31 @@
+@if (hero; as h) {
+  <div class="hero">
+    @if (h.image; as src) {
+      <img class="hero__bg" [ngSrc]="src" fill priority alt="" />
+    } @else {
+      <!-- TODO(content): echtes Panoramafoto über data.hero.image -->
+      <svg
+        class="hero__bg"
+        viewBox="0 0 1200 200"
+        preserveAspectRatio="xMidYMax slice"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path
+          class="hero__far"
+          d="M0 140 80 110l80 15 100-55 70 35 90-20 100 35 90-60 90 40 100-20 100 35 100-60 90 40 110-20v125H0z"
+        />
+        <path
+          class="hero__near"
+          d="M0 170 120 140l90 20 110-40 110 45 110-30 120 35 100-40 120 30 100-35 120 30 100-20v65H0z"
+        />
+      </svg>
+    }
+    <div class="hero__text container">
+      <h1 class="hero__title">{{ h.titleKey | transloco }}</h1>
+      @if (h.subtitleKey; as sub) {
+        <p class="hero__subtitle">{{ sub | transloco }}</p>
+      }
+    </div>
+  </div>
+}

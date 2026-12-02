@@ -1,0 +1,54 @@
+@let x = expedition();
+<article class="xc">
+  <div class="xc__media">
+    @if (x.image; as img) {
+      <img
+        class="xc__img"
+        [ngSrc]="img.src"
+        [ngSrcset]="img.srcset ?? ''"
+        [width]="img.width"
+        [height]="img.height"
+        [alt]="img.alt"
+        [priority]="priority()"
+        sizes="(min-width: 768px) 280px, 100vw"
+      />
+    } @else {
+      <!-- TODO(content): echtes Foto -->
+      <div class="xc__img xc__img--placeholder"><ap-icon name="mountain" size="xl" /></div>
+    }
+  </div>
+
+  <div class="xc__body">
+    @switch (headingLevel()) {
+      @case (3) {
+        <h3 class="xc__title">{{ x.name }}</h3>
+      }
+      @case (4) {
+        <h4 class="xc__title">{{ x.name }}</h4>
+      }
+      @default {
+        <h2 class="xc__title">{{ x.name }}</h2>
+      }
+    }
+    <p class="xc__meta">
+      {{ x.altitudeM | apUnit: 'meter' }} <span aria-hidden="true">·</span>
+      {{ x.durationDays | apUnit: 'day' }}
+    </p>
+
+    @if (x.highlights.length) {
+      <p class="xc__label" [id]="highlightsId()">{{ 'ui.expedition.highlights' | transloco }}</p>
+      <ul class="xc__highlights" [attr.aria-labelledby]="highlightsId()">
+        @for (item of x.highlights; track item) {
+          <li>{{ item }}</li>
+        }
+      </ul>
+    }
+
+    @if (x.factsheetUrl; as pdf) {
+      <a apButton class="xc__cta" icon="download" [href]="pdf" download>
+        {{ 'ui.expedition.factsheet' | transloco }}
+        <span class="visually-hidden">{{ x.name }} (PDF)</span>
+      </a>
+    }
+  </div>
+</article>

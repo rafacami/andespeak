@@ -1,0 +1,58 @@
+@use 'surfaces';
+
+:host {
+  @include surfaces.card;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-inline-size: 0;
+  padding: var(--space-3) var(--space-4);
+  transition: border-color var(--duration-fast) var(--ease);
+}
+
+:host(:has(.link:hover)) {
+  border-color: var(--color-accent);
+}
+
+.icons {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.content {
+  min-inline-size: 0;
+}
+
+.title {
+  font-size: var(--fs-h3);
+}
+
+.value {
+  overflow-wrap: anywhere;
+}
+
+.link {
+  text-decoration: none;
+
+  // Ganze Karte als Klickfläche
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    outline: none;
+
+    &::after {
+      outline: var(--focus-ring);
+      outline-offset: var(--focus-offset);
+    }
+  }
+}

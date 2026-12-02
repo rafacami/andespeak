@@ -1,0 +1,28 @@
+import { NgOptimizedImage } from '@angular/common';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
+import { UnitPipe } from '../../../core/i18n/unit.pipe';
+import type { Expedition } from '../../../core/models/expedition';
+import { ButtonComponent } from '../button/button';
+import type { HeadingLevel } from '../heading-level';
+import { IconComponent } from '../icon/icon';
+
+/**
+ * Expedition als Karte: Bild, Titel, Höhe · Dauer, Highlights, Factsheet-Button.
+ * Layout per Container Query: schmal Bild oben, ab `sm` Kartenbreite Bild links.
+ */
+@Component({
+  selector: 'ap-expedition-card',
+  imports: [NgOptimizedImage, TranslocoPipe, UnitPipe, ButtonComponent, IconComponent],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  templateUrl: './expedition-card.html',
+  styleUrl: './expedition-card.scss',
+})
+export class ExpeditionCardComponent {
+  readonly expedition = input.required<Expedition>();
+  readonly headingLevel = input<HeadingLevel>(2);
+  /** Bild sofort laden (nur für die erste Karte im sichtbaren Bereich). */
+  readonly priority = input(false);
+
+  protected readonly highlightsId = computed(() => `xc-${this.expedition().slug}-highlights`);
+}
