@@ -179,7 +179,7 @@ Regeln: knapp, mit Datum (JJJJ-MM-TT), nur Projektwissen, das nicht schon aus Co
 **Aktueller Stand** (2026-11-17): Schritte 1–2 erledigt. Nächster Schritt: 3 (`SeoService`, `sitemap.xml`, `robots.txt`), noch nicht begonnen, wartet auf Freigabe des Users. Vorbereitet sind die Routendaten (`titleKey`, `descriptionKey`, `seo.*`) und die Basis-URL in `site.config.ts`.
 
 **Zurückgestellt / Notizen**
-- 2026-11-17 Logo: Das aktuelle Logo (`public/images/logo-*.webp`) ist aus dem gelieferten JPG zugeschnitten (`design/logo/`), also ohne Transparenz (eingebrannter Hintergrund) und nicht vektorbasiert. Besser: SVG oder transparentes PNG (≥ 512×512) beim Auftraggeber anfordern. Vom User zurückgestellt («kommen wir später darauf zurück»), nicht von selbst angehen.
+- 2026-11-26 Logo: Der Auftraggeber hat ein transparentes PNG (511×511) geliefert, es liegt als Quelle in `design/logo/andespeak-logo.png`. Die Dateien `public/images/logo-{80,160,240}.webp` werden daraus erzeugt (`design/logo/export-logo.cjs`). Das alte JPG mit dem Zuschnitt ist entfernt. Ein SVG wäre noch schöner, ist aber nicht nötig. Die Favicons (`public/favicon.ico`, `icon-192.png`, `apple-touch-icon.png`) entstehen ebenfalls aus dem PNG (`design/logo/export-favicons.cjs`). Bei 16/32 px ist das ganze Siegel kaum lesbar. Eine vereinfachte Variante (nur Berg/Kondor) ist möglich, falls gewünscht.
 
 ## Do / Don't
 - Do: Platzhaltertexte mit `TODO(content)` markieren.
@@ -190,7 +190,7 @@ Regeln: knapp, mit Datum (JJJJ-MM-TT), nur Projektwissen, das nicht schon aus Co
 
 ## Offene Punkte (vom Auftraggeber)
 1. Inhalte: Combo-Expedition, "Individuell", Lawinenkunde (passt es?), Aussagen zu IFMGA/UIAGM/ASEGUIM, "Antwort in 24 Stunden".
-2. Domain (für Canonical, Sitemap, hreflang), echtes Logo (SVG oder transparentes PNG, aktuell nur Behelf aus JPG, siehe Projektstand), echte Fotos, Share-Bild, Factsheet-PDFs, Erlaubnis für Zertifikats-Logos.
+2. Domain (für Canonical, Sitemap, hreflang), echte Fotos, Share-Bild, Factsheet-PDFs, Erlaubnis für Zertifikats-Logos.
 3. Endgültige Kontaktdaten, Impressum und Datenschutz (Schweizer DSG, ggf. DSGVO).
 4. Echte Farben und Schriften aus dem Design (Tokens anpassen).
 5. Übersetzer/Prüfung für EN und ES.

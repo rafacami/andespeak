@@ -55,7 +55,7 @@ export const SITE_CONFIG: SiteConfig = {
   defaultLang: 'de',
   locales: { de: 'de-CH', en: 'en-GB', es: 'es-EC' },
   languageNames: { de: 'Deutsch', en: 'English', es: 'Español' },
-  // Zuschnitt aus design/logo/logo-original.jpg (Skript: design/logo/crop-logo.cjs)
+  // Aus design/logo/andespeak-logo.png (transparent) erzeugt, Skript: design/logo/export-logo.cjs
   logo: {
     src: '/images/logo-80.webp',
     srcset: '/images/logo-80.webp 1x, /images/logo-160.webp 2x, /images/logo-240.webp 3x',
