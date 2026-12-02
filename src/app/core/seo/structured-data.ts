@@ -1,4 +1,5 @@
 import type { Lang, SiteConfig } from '../../site.config';
+import type { Expedition } from '../models/expedition';
 
 /** Ein JSON-LD-Objekt (schema.org). */
 export type JsonLd = Readonly<Record<string, unknown>>;
@@ -35,6 +36,30 @@ export function organizationSchema(site: SiteConfig, lang: Lang): JsonLd {
     },
     availableLanguage: [...site.languages],
     ...(site.social.length ? { sameAs: site.social.map((s) => s.url) } : {}),
+  };
+}
+
+/**
+ * Eine Expedition als `TouristTrip`. schema.org kennt für Trips keine Dauer; Dauer und Höhe stehen
+ * sichtbar auf der Karte und in `description` (Zusammenfassung). Keine Preise, keine Bewertungen.
+ * `pageUrl`: absolute URL der Seite, auf der die Expedition sichtbar ist.
+ */
+export function touristTripSchema(
+  site: SiteConfig,
+  lang: Lang,
+  expedition: Expedition,
+  pageUrl: string,
+): JsonLd {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'TouristTrip',
+    '@id': `${pageUrl}#${expedition.slug}`,
+    name: expedition.name,
+    description: expedition.summary,
+    url: `${pageUrl}#${expedition.slug}`,
+    inLanguage: lang,
+    ...(expedition.image ? { image: absoluteUrl(site, expedition.image.src) } : {}),
+    provider: { '@id': `${site.baseUrl}/#organization` },
   };
 }
 

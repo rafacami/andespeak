@@ -1,5 +1,5 @@
 @let x = expedition();
-<article class="xc">
+<article class="xc" [id]="x.slug">
   <div class="xc__media">
     @if (x.image; as img) {
       <img
@@ -34,6 +34,7 @@
       {{ x.altitudeM | apUnit: 'meter' }} <span aria-hidden="true">·</span>
       {{ x.durationDays | apUnit: 'day' }}
     </p>
+    <p class="xc__summary">{{ x.summary }}</p>
 
     @if (x.highlights.length) {
       <p class="xc__label" [id]="highlightsId()">{{ 'ui.expedition.highlights' | transloco }}</p>

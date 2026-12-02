@@ -8,7 +8,7 @@ import { SITE_CONFIG } from '../../site.config';
 import { provideI18n } from '../i18n/provide-i18n';
 import { PAGE_ROUTES } from '../routing/app-route-data';
 import { provideSeo } from './provide-seo';
-import { organizationSchema, serializeJsonLd } from './structured-data';
+import { organizationSchema, serializeJsonLd, touristTripSchema } from './structured-data';
 
 const BASE = SITE_CONFIG.baseUrl;
 
@@ -120,6 +120,35 @@ describe('structured-data', () => {
       availableLanguage: ['de', 'en', 'es'],
     });
     expect(org).not.toHaveProperty('aggregateRating');
+  });
+
+  it('TouristTrip: Name, Beschreibung, Anker-URL, Anbieter-Verweis, keine Preise/Bewertungen', () => {
+    const url = `${BASE}/de/expeditionen`;
+    const trip = touristTripSchema(
+      SITE_CONFIG,
+      'de',
+      {
+        slug: 'cotopaxi-classic',
+        name: 'Cotopaxi Classic',
+        summary: 'Private Gipfelexpedition.',
+        altitudeM: 5897,
+        durationDays: 7,
+        highlights: [],
+        image: { src: '/images/cotopaxi.webp', width: 800, height: 800, alt: '' },
+      },
+      url,
+    );
+    expect(trip).toEqual({
+      '@context': 'https://schema.org',
+      '@type': 'TouristTrip',
+      '@id': `${url}#cotopaxi-classic`,
+      name: 'Cotopaxi Classic',
+      description: 'Private Gipfelexpedition.',
+      url: `${url}#cotopaxi-classic`,
+      inLanguage: 'de',
+      image: `${BASE}/images/cotopaxi.webp`,
+      provider: { '@id': `${BASE}/#organization` },
+    });
   });
 
   it('maskiert < im JSON-LD, damit </script> den Block nicht beendet', () => {

@@ -7,6 +7,7 @@ import { ExpeditionCardComponent } from './expedition-card';
 const COTOPAXI: Expedition = {
   slug: 'cotopaxi-classic',
   name: 'Cotopaxi Classic',
+  summary: 'Private Gipfelexpedition auf den Cotopaxi.',
   altitudeM: 5897,
   durationDays: 7,
   highlights: ['Gipfelsturm', 'Stufen-Akklimatisierung'],

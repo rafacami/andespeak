@@ -164,7 +164,7 @@ Semantisches HTML (`header`, `nav`, `main`, `footer`), Skip-Link, sichtbare Foku
 2. ✅ `app.routes.ts` mit allen Seiten (zunächst Platzhalterkomponenten) und `AppShell` mit Header/Footer, Burger-Menü, Sprachumschalter.
 3. ✅ `SeoService` (Title, Meta, Canonical, hreflang, Open Graph, JSON-LD), Sitemap- und robots-Erzeugung.
 4. ✅ Shared-UI (Button, Card, FormField, Icon, PageHero, CertBadge ...).
-5. Repositories mit Mock-Daten.
+5. ✅ Repositories mit Mock-Daten.
 6. Seiten: Home, Expeditionen, Zertifizierung, Über uns, Kontakt, rechtliche Seiten, 404.
 7. Responsive-Prüfung auf allen Breiten, Barrierefreiheit, SEO-Prüfung (Lighthouse), Lint, Build.
 
@@ -176,9 +176,10 @@ Semantisches HTML (`header`, `nav`, `main`, `footer`), Skip-Link, sichtbare Foku
 
 Regeln: knapp, mit Datum (JJJJ-MM-TT), nur Projektwissen, das nicht schon aus Code oder Git-Log hervorgeht. Die Änderung an `CLAUDE.md` in den passenden thematischen Commit aufnehmen oder als eigenen `docs:`-Commit, wenn Commits erlaubt sind; sonst im Arbeitsbaum lassen und erwähnen. Am Ende einer Antwort kurz sagen, was hier geändert wurde.
 
-**Aktueller Stand** (2026-12-02): Schritte 1–4 erledigt. Nächster Schritt: 5 (Repositories mit Mock-Daten).
+**Aktueller Stand** (2026-12-02): Schritte 1–5 erledigt. Nächster Schritt: 6 (Seiten).
 
 **Zurückgestellt / Notizen**
+- 2026-12-02 Daten: Die Repositories wählt `core/data/provide-data.ts`. Bei `useMockApi: false` bricht der Start mit einer klaren Meldung ab, bis es Http-Repositories gibt. Der `apiInterceptor` ist ein Gerüst und noch nicht registriert. Die Combo-Expedition steht mit `published: false` in den Mock-Daten, solange die Angaben fehlen (Entscheid User), und erscheint deshalb weder in der Liste noch im Formular. **Für Schritt 6:** Der Browser lädt die Mock-Daten nach dem Prerendering noch einmal mit Verzögerung. Die Seiten dürfen dabei nicht auf «loading» zurückspringen (Layout-Springen). Das über TransferState oder einen Resolver lösen; mit dem Backend übernimmt das der HTTP-Transfer-Cache. JSON-LD `TouristTrip`: schema.org kennt für Trips keine Dauer, die Dauer steht deshalb nur sichtbar auf der Karte. `@id`/`url` zeigen auf `/expeditionen#<slug>`, die Karte trägt die passende ID.
 - 2026-12-02 Shared-UI: Icons sind eigene Linienzeichnungen in `shared/ui/icon/icons.ts`. Das WhatsApp-Icon ist bewusst kein Markenlogo. `FormField` + `apFieldControl` zeigen Fehler erst nach Blur, beim Absenden `form.markAllAsTouched()` aufrufen. Labels stehen sichtbar über dem Feld statt im Feld wie im Mockup (Barrierefreiheit). Für die Datenschutz-Checkbox gibt es noch keinen Baustein, sie kommt mit der Kontaktseite (Schritt 6). `PageHero` liest `data.hero` aus der Route und rendert die H1. Ohne `hero.image` zeichnet er ein SVG-Panorama als Platzhalter. Das Model `core/models/expedition.ts` ist vorläufig und wird in Schritt 5 bei Bedarf angepasst. Höhen und Dauer formatiert die Pipe `apUnit` (Intl, de-CH ergibt 5'897 m).
 - 2026-12-02 SEO: `SeoService` hängt über eine eigene `TitleStrategy` am Router (`core/seo/provide-seo.ts`), Seiten müssen nichts aufrufen. `sitemap.xml`, `robots.txt` und `404.html` erzeugt `scripts/postbuild-seo.mjs` nach `npm run build` aus den vorgerenderten Seiten (Canonical/hreflang/noindex). Nur `npm run build` löst es aus, nicht `ng build`. `sitemapPriority` wurde entfernt: Google ignoriert `<priority>`, und die Routen lassen sich in Node nicht ohne Angular-Compiler importieren. `/` (Sprachauswahl) ist `noindex`. Kanonische URLs ohne abschliessenden Slash. JSON-LD `TouristTrip` je Expedition folgt mit den Expeditionsdaten (Schritt 5/6, über `SeoService.setStructuredData`). Das Share-Bild `/og-image.jpg` fehlt noch (Offener Punkt 2).
 - 2026-11-26 Logo: Der Auftraggeber hat ein transparentes PNG (511×511) geliefert, es liegt als Quelle in `design/logo/andespeak-logo.png`. Die Dateien `public/images/logo-{80,160,240}.webp` werden daraus erzeugt (`design/logo/export-logo.cjs`). Das alte JPG mit dem Zuschnitt ist entfernt. Ein SVG wäre noch schöner, ist aber nicht nötig.
