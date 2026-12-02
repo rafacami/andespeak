@@ -55,12 +55,15 @@ address {
 }
 
 @include bp.up(lg) {
-  .cards {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
   .layout {
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
     align-items: start;
+  }
+}
+
+// Drei Karten nebeneinander erst ab xl: Bei 1024px bricht «WhatsApp/Telefon» sonst mitten im Wort
+@include bp.up(xl) {
+  .cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }

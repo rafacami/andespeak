@@ -185,8 +185,9 @@
   }
 }
 
-// Desktop (lg): eine Zeile wie im Mockup
-@include bp.up(lg) {
+// Desktop (xl): eine Zeile wie im Mockup. Bei 1024px reicht der Platz nicht
+// (Navigation bricht um), dort gilt noch das zweizeilige Tablet-Layout.
+@include bp.up(xl) {
   .header__inner {
     grid-template-columns: auto 1fr auto auto;
     grid-template-areas: 'brand nav lang seal';
