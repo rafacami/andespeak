@@ -5,6 +5,20 @@
   "common": {
     "placeholder": "Contenido próximamente."
   },
+  "ui": {
+    "expedition": {
+      "highlights": "Aspectos destacados",
+      "factsheet": "Ficha técnica (PDF)"
+    }
+  },
+  "validation": {
+    "required": "Por favor, complete este campo.",
+    "email": "Por favor, introduzca una dirección de correo electrónico válida.",
+    "minlength": "Por favor, introduzca al menos {{requiredLength}} caracteres.",
+    "maxlength": "Por favor, introduzca como máximo {{requiredLength}} caracteres.",
+    "pattern": "Por favor, revise el formato.",
+    "invalid": "Por favor, revise su entrada."
+  },
   "shell": {
     "skipLink": "Saltar al contenido"
   },

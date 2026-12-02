@@ -2,6 +2,20 @@
   "common": {
     "placeholder": "Inhalt folgt."
   },
+  "ui": {
+    "expedition": {
+      "highlights": "Highlights",
+      "factsheet": "PDF-Factsheet"
+    }
+  },
+  "validation": {
+    "required": "Bitte füllen Sie dieses Feld aus.",
+    "email": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+    "minlength": "Bitte geben Sie mindestens {{requiredLength}} Zeichen ein.",
+    "maxlength": "Bitte geben Sie höchstens {{requiredLength}} Zeichen ein.",
+    "pattern": "Bitte prüfen Sie das Format.",
+    "invalid": "Bitte prüfen Sie Ihre Eingabe."
+  },
   "shell": {
     "skipLink": "Zum Inhalt springen"
   },

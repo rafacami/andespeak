@@ -5,6 +5,20 @@
   "common": {
     "placeholder": "Content coming soon."
   },
+  "ui": {
+    "expedition": {
+      "highlights": "Highlights",
+      "factsheet": "PDF fact sheet"
+    }
+  },
+  "validation": {
+    "required": "Please fill in this field.",
+    "email": "Please enter a valid email address.",
+    "minlength": "Please enter at least {{requiredLength}} characters.",
+    "maxlength": "Please enter no more than {{requiredLength}} characters.",
+    "pattern": "Please check the format.",
+    "invalid": "Please check your entry."
+  },
   "shell": {
     "skipLink": "Skip to content"
   },

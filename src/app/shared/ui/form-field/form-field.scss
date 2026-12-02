@@ -1,0 +1,66 @@
+ap-form-field {
+  display: grid;
+  gap: var(--space-1);
+  min-inline-size: 0;
+}
+
+ap-form-field .field__label {
+  font-weight: var(--fw-bold);
+  color: var(--color-text);
+}
+
+ap-form-field .field__box {
+  position: relative;
+}
+
+ap-form-field .field__input {
+  display: block;
+  inline-size: 100%;
+  min-block-size: var(--tap-target);
+  padding: 0.625rem var(--space-3);
+  border: var(--border-width) solid var(--color-accent);
+  border-radius: var(--radius-sm);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: var(--fs-input);
+  line-height: var(--lh-body);
+
+  &::placeholder {
+    color: var(--color-on-primary);
+    opacity: 0.7;
+  }
+
+  &[aria-invalid='true'] {
+    border-color: var(--color-error);
+    box-shadow: 0 0 0 var(--border-width) var(--color-error);
+  }
+}
+
+ap-form-field textarea.field__input {
+  min-block-size: 8rem;
+  resize: vertical;
+}
+
+ap-form-field select.field__input {
+  appearance: none;
+  padding-inline-end: calc(var(--space-3) * 2 + var(--icon-size-sm));
+  cursor: pointer;
+}
+
+ap-form-field .field__chevron {
+  --icon-color: var(--color-accent-strong);
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: var(--space-3);
+  translate: 0 -50%;
+  pointer-events: none;
+}
+
+ap-form-field .field__error {
+  --icon-color: currentColor;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--fs-small);
+  color: var(--color-error);
+}

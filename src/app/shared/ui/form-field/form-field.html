@@ -1,0 +1,17 @@
+<label class="field__label" [for]="control().id" [class.visually-hidden]="hideLabel()">{{
+  label()
+}}</label>
+<div class="field__box">
+  <ng-content />
+  @if (control().isSelect) {
+    <ap-icon class="field__chevron" name="chevron-down" size="sm" />
+  }
+</div>
+<div class="field__message" aria-live="polite">
+  @if (control().error(); as error) {
+    <p class="field__error" [id]="control().errorId">
+      <ap-icon name="alert" size="sm" />
+      {{ error.key | transloco: error.params }}
+    </p>
+  }
+</div>
