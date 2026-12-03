@@ -5,17 +5,20 @@
   gap: var(--space-5);
 }
 
-// Platzhalter für das Foto, gleiches Seitenverhältnis wie das spätere Bild
+// Foto: Ausschnitt je Breite, damit der Bergführer nie abgeschnitten wirkt.
+// Mobil 1:1 (ganze Figur), sm 4:3 (Oberkörper), ab md das ganze Hochformat 4:5.
 .photo {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 4 / 3;
+  display: block;
+}
+
+.photo__img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: 60% 80%;
   border-radius: var(--radius-md);
-  background: linear-gradient(
-    160deg,
-    color-mix(in srgb, var(--color-primary) 70%, var(--color-bg)),
-    var(--color-primary)
-  );
 }
 
 .content {
@@ -42,6 +45,11 @@
 }
 
 @include bp.up(sm) {
+  .photo__img {
+    aspect-ratio: 4 / 3;
+    object-position: 60% 30%;
+  }
+
   .cta {
     inline-size: auto;
     justify-self: start;
@@ -55,8 +63,11 @@
   }
 
   .photo {
-    aspect-ratio: 4 / 5;
     position: sticky;
     inset-block-start: calc(var(--logo-size-lg) + var(--space-5));
+  }
+
+  .photo__img {
+    aspect-ratio: 4 / 5;
   }
 }

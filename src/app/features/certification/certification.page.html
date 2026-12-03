@@ -1,8 +1,18 @@
 <div class="container section layout">
-  <!-- TODO(content): Foto «Bergführer auf Gletscher» -->
-  <div class="photo" aria-hidden="true">
-    <ap-icon name="helmet" size="xl" />
-  </div>
+  <picture class="photo">
+    @for (source of image.sources; track source.type) {
+      <source [attr.type]="source.type" [attr.srcset]="source.srcset" [attr.sizes]="image.sizes" />
+    }
+    <img
+      class="photo__img"
+      [src]="image.src"
+      [width]="image.width"
+      [height]="image.height"
+      [alt]="image.altKey | transloco"
+      fetchpriority="high"
+      decoding="async"
+    />
+  </picture>
 
   <div class="content">
     <h1>{{ 'certification.heading' | transloco }}</h1>
