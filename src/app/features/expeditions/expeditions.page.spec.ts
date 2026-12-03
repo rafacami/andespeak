@@ -40,7 +40,7 @@ describe('ExpeditionsPage', () => {
     const el = (await open('/de/expeditionen')).fixture.nativeElement as HTMLElement;
     expect(
       Array.from(el.querySelectorAll('ap-expedition-card h2')).map((h) => h.textContent?.trim()),
-    ).toEqual(['Cotopaxi Classic', 'Chimborazo Classic']);
+    ).toEqual(['Cotopaxi Classic', 'Chimborazo Classic', 'Cotopaxi & Chimborazo Combo']);
     expect(el.querySelector('.xc__inquire')?.getAttribute('href')).toBe(
       '/de/kontakt?expedition=cotopaxi-classic',
     );
@@ -59,6 +59,11 @@ describe('ExpeditionsPage', () => {
         'TouristTrip',
         'Chimborazo Classic',
         `${SITE_CONFIG.baseUrl}/en/expeditionen#chimborazo-classic`,
+      ],
+      [
+        'TouristTrip',
+        'Cotopaxi & Chimborazo Combo',
+        `${SITE_CONFIG.baseUrl}/en/expeditionen#cotopaxi-chimborazo-combo`,
       ],
     ]);
 

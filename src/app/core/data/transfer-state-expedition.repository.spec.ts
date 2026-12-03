@@ -62,8 +62,11 @@ describe('TransferStateExpeditionRepository', () => {
 
   it('übernimmt auch «nicht gefunden» (undefined) aus dem TransferState', async () => {
     const repo = setup('browser');
-    TestBed.inject(TransferState).set(makeStateKey<unknown>('expeditions.get.de.combo'), {});
-    expect(await firstValueFrom(repo.get('combo', 'de'))).toBeUndefined();
+    TestBed.inject(TransferState).set(
+      makeStateKey<unknown>('expeditions.get.de.gibt-es-nicht'),
+      {},
+    );
+    expect(await firstValueFrom(repo.get('gibt-es-nicht', 'de'))).toBeUndefined();
     expect(calls).toBe(0);
   });
 });

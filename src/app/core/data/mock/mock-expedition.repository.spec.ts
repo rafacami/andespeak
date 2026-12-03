@@ -18,7 +18,11 @@ describe('MockExpeditionRepository', () => {
 
   it('liefert nur veröffentlichte Expeditionen in Anzeigereihenfolge', async () => {
     const list = await firstValueFrom(repo().list('de'));
-    expect(list.map((x) => x.slug)).toEqual(['cotopaxi-classic', 'chimborazo-classic']);
+    expect(list.map((x) => x.slug)).toEqual([
+      'cotopaxi-classic',
+      'chimborazo-classic',
+      'cotopaxi-chimborazo-combo',
+    ]);
     expect(list[0]).toMatchObject({
       name: 'Cotopaxi Classic',
       altitudeM: 5897,
@@ -38,9 +42,8 @@ describe('MockExpeditionRepository', () => {
     expect(es?.durationDays).toBe(de?.durationDays);
   });
 
-  it('get: unbekannte und unveröffentlichte Expeditionen ergeben undefined', async () => {
+  it('get: unbekannte Expeditionen ergeben undefined', async () => {
     expect(await firstValueFrom(repo().get('gibt-es-nicht', 'de'))).toBeUndefined();
-    expect(await firstValueFrom(repo().get('combo', 'de'))).toBeUndefined();
   });
 
   it('Mock-Daten: jede veröffentlichte Expedition hat Texte in allen Sprachen', () => {
@@ -114,6 +117,10 @@ describe('expedition.mapper', () => {
     expect(toExpedition(withEn, 'es')?.factsheet).toEqual({ url: '/f-es.pdf', lang: 'es' });
     const noPdf = { ...dto, translations: { de: { name: 'T', summary: 'S.', highlights: [] } } };
     expect(toExpedition(noPdf, 'de')?.factsheet).toBeUndefined();
+  });
+
+  it('lässt unveröffentlichte Expeditionen weg', () => {
+    expect(toExpeditionList([{ ...dto, published: false }], 'de')).toEqual([]);
   });
 
   it('lässt Einträge ohne jede Übersetzung weg', () => {

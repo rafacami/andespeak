@@ -114,7 +114,7 @@ describe('ContactPage (Formular)', () => {
     expect($('#contact-status').textContent).toContain('Vielen Dank!');
   });
 
-  it('?expedition= wählt die Expedition vor; Combo (unveröffentlicht) fehlt in der Auswahl', async () => {
+  it('?expedition= wählt die Expedition vor; Auswahl aus dem Repository plus «Individuell»', async () => {
     await open('/de/kontakt?expedition=chimborazo-classic');
     const select = $<HTMLSelectElement>('[formcontrolname=interest]');
     expect(select.value).toBe('chimborazo-classic');
@@ -122,6 +122,7 @@ describe('ContactPage (Formular)', () => {
       '',
       'cotopaxi-classic',
       'chimborazo-classic',
+      'cotopaxi-chimborazo-combo',
       'individual',
     ]);
   });

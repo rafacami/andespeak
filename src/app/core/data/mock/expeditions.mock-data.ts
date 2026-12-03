@@ -100,18 +100,43 @@ export const EXPEDITIONS_MOCK: readonly ExpeditionDto[] = [
     },
   },
   {
-    // TODO(content): Combo-Expedition – Name, Dauer, Highlights und Text fehlen (Mockup abgeschnitten).
-    // Bleibt unveröffentlicht, bis der Auftraggeber die Angaben liefert; dann `published: true`.
-    slug: 'combo',
-    published: false,
+    // TODO(content): Texte aus dem Factsheet abgeleitet, vom Auftraggeber bestätigen lassen. Foto fehlt.
+    slug: 'cotopaxi-chimborazo-combo',
+    published: true,
     sortOrder: 30,
     summitAltitudeMeters: 6263, // höchster Gipfel der Kombination (Chimborazo)
-    durationDays: 0, // unbekannt
+    durationDays: 10,
     translations: {
       de: {
-        name: 'Combo-Expedition',
-        summary: 'Cotopaxi und Chimborazo in einer Expedition.',
-        highlights: [],
+        name: 'Cotopaxi & Chimborazo Combo',
+        summary:
+          'Zwei Gipfel in einer Expedition: zuerst der Cotopaxi, danach der Chimborazo – mit schrittweiser Akklimatisierung, geführt von zertifizierten lokalen Bergführern.',
+        highlights: [
+          'Zwei Gipfel: Cotopaxi und Chimborazo',
+          'Vierstufige Akklimatisierung',
+          'Übernachtung im High Camp',
+        ],
+        factsheetPath: '/factsheets/cotopaxi-chimborazo-combo-de.pdf',
+      },
+      en: {
+        name: 'Cotopaxi & Chimborazo Combo',
+        summary:
+          'Two summits in one expedition: first Cotopaxi, then Chimborazo – with step-by-step acclimatisation, led by certified local mountain guides.',
+        highlights: [
+          'Two summits: Cotopaxi and Chimborazo',
+          'Four-stage acclimatisation',
+          'Night in the high camp',
+        ],
+      },
+      es: {
+        name: 'Cotopaxi & Chimborazo Combo',
+        summary:
+          'Dos cumbres en una expedición: primero el Cotopaxi y después el Chimborazo, con aclimatación progresiva y guías de montaña locales certificados.',
+        highlights: [
+          'Dos cumbres: Cotopaxi y Chimborazo',
+          'Aclimatación en cuatro etapas',
+          'Noche en el campamento alto',
+        ],
       },
     },
   },
