@@ -28,7 +28,10 @@ export class ExpeditionCardComponent {
   readonly priority = input(false);
 
   protected readonly RouteKey = RouteKey;
-  /** Gestapelt volle Breite, ab md Bild links (ca. 2/5 der Karte). */
-  protected readonly sizes = '(min-width: 768px) 400px, 100vw';
+  /**
+   * Gestapelt: Bildschirmbreite minus Seitenrand und Kartenpolster (ca. 4rem), ab md Bild links
+   * (ca. 2/5 der Karte). Genauer als `100vw`, spart mobil eine Bildgrösse.
+   */
+  protected readonly sizes = '(min-width: 768px) 400px, calc(100vw - 4rem)';
   protected readonly highlightsId = computed(() => `xc-${this.expedition().slug}-highlights`);
 }
