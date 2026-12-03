@@ -1,25 +1,17 @@
 # Expeditions-Karten: Gipfelbilder (quadratisch 1:1)
 
-Ablage: `public/images/expeditions/`
-Dateien: expedition-cotopaxi-{320,480,640,780}.{avif,webp} + -640.jpg (Fallback)
-         expedition-chimborazo-{320,480,640,780}.{avif,webp} + -640.jpg (Fallback)
+Originale (Quellen): `cotopaxi.jpg`, `chimborazo.jpg` (KI-Bilder, TODO(content): durch echte Fotos ersetzen).
 
-## Template (in ExpeditionCard)
+Exporte, kopiert nach `public/images/expeditions/`:
+expedition-cotopaxi-{320,480,640,780}.{avif,webp} + -640.jpg (Fallback)
+expedition-chimborazo-{320,480,640,780}.{avif,webp} + -640.jpg (Fallback)
 
-<picture>
-  <source type="image/avif"
-    srcset="images/expeditions/expedition-{{ slug }}-320.avif 320w, images/expeditions/expedition-{{ slug }}-480.avif 480w,
-            images/expeditions/expedition-{{ slug }}-640.avif 640w, images/expeditions/expedition-{{ slug }}-780.avif 780w"
-    sizes="(min-width: 768px) 450px, 100vw">
-  <source type="image/webp"
-    srcset="... gleiche Liste mit .webp ..." sizes="(min-width: 768px) 450px, 100vw">
-  <img src="images/expeditions/expedition-{{ slug }}-640.jpg" width="780" height="780"
-       [alt]="expedition.imageAlt" loading="lazy" decoding="async">
-</picture>
+## Umsetzung
 
-Auf der Home-Seite liegen die Karten unter dem Hero und sind meist unterhalb des sichtbaren Bereichs: lazy laden.
-Bildpfade und Alt-Text gehören ins Repository (Feld `image` und `imageAlt` pro Expedition), nicht ins Template.
-
-## SCSS
-
-.card__img { inline-size: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-md); display: block; }
+- Pfade, Formate und übersetzte Alt-Texte stehen in den Mock-Daten
+  (`core/data/mock/expeditions.mock-data.ts`, Funktion `cardImage()`), nicht im Template.
+- `ExpeditionCard` rendert daraus ein `<picture>` mit AVIF/WebP-Quellen und JPG-Fallback.
+- `sizes` (in `expedition-card.ts`): `(min-width: 768px) 400px, calc(100vw - 4rem)`
+  (mobil: Bildschirmbreite minus Seitenrand und Kartenpolster).
+- Darstellung: gestapelt 3:2 (`object-fit: cover`), ab Kartenbreite sm (480 px) Bild links im Format 1:1.
+- Die erste Karte auf «Expeditionen» lädt sofort (`priority`), alle anderen lazy.
