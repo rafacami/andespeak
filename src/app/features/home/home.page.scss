@@ -125,8 +125,10 @@
   }
 }
 
+// Ab lg teilen sich alle Karten eine Zeile (zwei oder drei Expeditionen), ohne einzelne Karte
+// in einer zweiten Zeile. Schmale Karten zeigen das Bild oben (Container Query in der Karte).
 @include bp.up(lg) {
   .cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
   }
 }
