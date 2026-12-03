@@ -6,6 +6,11 @@
     "expedition": {
       "highlights": "Highlights",
       "factsheet": "PDF-Factsheet",
+      "factsheetLang": {
+        "de": "Deutsch",
+        "en": "Englisch",
+        "es": "Spanisch"
+      },
       "inquire": "Jetzt anfragen"
     }
   },

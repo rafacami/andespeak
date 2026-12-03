@@ -51,9 +51,19 @@
     }
 
     <div class="xc__actions">
-      @if (x.factsheetUrl; as pdf) {
-        <a apButton icon="download" [href]="pdf" download>
+      @if (x.factsheet; as pdf) {
+        <a
+          apButton
+          icon="download"
+          [href]="pdf.url"
+          [attr.hreflang]="pdf.lang"
+          type="application/pdf"
+          download
+        >
           {{ 'ui.expedition.factsheet' | transloco }}
+          @if (pdf.lang !== lang()) {
+            ({{ 'ui.expedition.factsheetLang.' + pdf.lang | transloco }})
+          }
           <span class="visually-hidden">{{ x.name }} (PDF)</span>
         </a>
       }

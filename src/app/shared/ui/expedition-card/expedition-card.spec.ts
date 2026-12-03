@@ -11,7 +11,7 @@ const COTOPAXI: Expedition = {
   altitudeM: 5897,
   durationDays: 7,
   highlights: ['Gipfelsturm', 'Stufen-Akklimatisierung'],
-  factsheetUrl: '/factsheets/cotopaxi.pdf',
+  factsheet: { url: '/factsheets/cotopaxi.pdf', lang: 'de' },
 };
 
 @Component({
@@ -43,14 +43,28 @@ describe('ExpeditionCardComponent', () => {
     const link = el.querySelector<HTMLAnchorElement>('a[apButton]');
     expect(link?.getAttribute('href')).toBe('/factsheets/cotopaxi.pdf');
     expect(link?.hasAttribute('download')).toBe(true);
+    expect(link?.getAttribute('hreflang')).toBe('de');
     expect(link?.textContent?.replace(/\s+/g, ' ').trim()).toBe(
       'PDF-Factsheet Cotopaxi Classic (PDF)',
     );
   });
 
+  it('Factsheet in anderer Sprache: Button nennt die Sprache', async () => {
+    const fixture = await renderWithI18n(HostComponent);
+    fixture.componentInstance.expedition.set({
+      ...COTOPAXI,
+      factsheet: { url: '/factsheets/cotopaxi-en.pdf', lang: 'en' },
+    });
+    await fixture.whenStable();
+    const link = (fixture.nativeElement as HTMLElement).querySelector('a[apButton]');
+    expect(link?.textContent?.replace(/\s+/g, ' ').trim()).toBe(
+      'PDF-Factsheet (Englisch) Cotopaxi Classic (PDF)',
+    );
+  });
+
   it('ohne Bild und Factsheet: Platzhalter, kein Button', async () => {
     const fixture = await renderWithI18n(HostComponent);
-    fixture.componentInstance.expedition.set({ ...COTOPAXI, factsheetUrl: undefined });
+    fixture.componentInstance.expedition.set({ ...COTOPAXI, factsheet: undefined });
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
     expect(el.querySelector('.xc__img--placeholder')).not.toBeNull();

@@ -18,7 +18,6 @@ export interface ExpeditionDto {
     /** Weitere Formate/Grössen, z. B. `{ type: 'image/avif', srcset: '/a-320.avif 320w, …' }` */
     readonly sources?: readonly { readonly type: string; readonly srcset: string }[];
   };
-  readonly factsheetPath?: string;
   /** Texte je Sprachcode; fehlt eine Sprache, gilt die Standardsprache. */
   readonly translations: Readonly<Record<string, ExpeditionTextDto | undefined>>;
 }
@@ -28,4 +27,6 @@ export interface ExpeditionTextDto {
   readonly summary: string;
   readonly highlights: readonly string[];
   readonly imageAlt?: string;
+  /** PDF-Factsheet in dieser Sprache, relativ zu `public/`. Fehlt es, gilt das der Standardsprache. */
+  readonly factsheetPath?: string;
 }

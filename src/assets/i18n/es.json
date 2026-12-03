@@ -9,6 +9,11 @@
     "expedition": {
       "highlights": "Aspectos destacados",
       "factsheet": "Ficha técnica (PDF)",
+      "factsheetLang": {
+        "de": "alemán",
+        "en": "inglés",
+        "es": "español"
+      },
       "inquire": "Consultar ahora"
     }
   },

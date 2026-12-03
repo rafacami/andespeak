@@ -74,9 +74,14 @@ describe('expedition.mapper', () => {
     summitAltitudeMeters: 5000,
     durationDays: 3,
     image: { url: '/images/test.webp', width: 800, height: 800 },
-    factsheetPath: '/factsheets/test.pdf',
     translations: {
-      de: { name: 'Test', summary: 'Satz.', highlights: ['A'], imageAlt: 'Gipfel im Schnee' },
+      de: {
+        name: 'Test',
+        summary: 'Satz.',
+        highlights: ['A'],
+        imageAlt: 'Gipfel im Schnee',
+        factsheetPath: '/factsheets/test-de.pdf',
+      },
     },
   };
 
@@ -89,8 +94,26 @@ describe('expedition.mapper', () => {
       durationDays: 3,
       highlights: ['A'],
       image: { src: '/images/test.webp', width: 800, height: 800, alt: 'Gipfel im Schnee' },
-      factsheetUrl: '/factsheets/test.pdf',
+      factsheet: { url: '/factsheets/test-de.pdf', lang: 'de' },
     });
+  });
+
+  it('Factsheet: eigene Sprache, sonst deutsches PDF mit Sprache de', () => {
+    const withEn: ExpeditionDto = {
+      ...dto,
+      translations: {
+        ...dto.translations,
+        en: { name: 'Test', summary: 'Sentence.', highlights: ['A'] },
+        es: { name: 'Test', summary: 'Frase.', highlights: ['A'], factsheetPath: '/f-es.pdf' },
+      },
+    };
+    expect(toExpedition(withEn, 'en')?.factsheet).toEqual({
+      url: '/factsheets/test-de.pdf',
+      lang: 'de',
+    });
+    expect(toExpedition(withEn, 'es')?.factsheet).toEqual({ url: '/f-es.pdf', lang: 'es' });
+    const noPdf = { ...dto, translations: { de: { name: 'T', summary: 'S.', highlights: [] } } };
+    expect(toExpedition(noPdf, 'de')?.factsheet).toBeUndefined();
   });
 
   it('lässt Einträge ohne jede Übersetzung weg', () => {

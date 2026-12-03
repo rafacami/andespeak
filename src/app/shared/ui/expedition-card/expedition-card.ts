@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { LanguageService } from '../../../core/i18n/language.service';
 import { UnitPipe } from '../../../core/i18n/unit.pipe';
 import type { Expedition } from '../../../core/models/expedition';
 import { LinkPipe } from '../../../core/routing/link.pipe';
@@ -28,6 +29,8 @@ export class ExpeditionCardComponent {
   readonly priority = input(false);
 
   protected readonly RouteKey = RouteKey;
+  /** Seitensprache: weicht das Factsheet ab, nennt der Button dessen Sprache. */
+  protected readonly lang = inject(LanguageService).lang;
   /**
    * Gestapelt: Bildschirmbreite minus Seitenrand und Kartenpolster (ca. 4rem), ab md Bild links
    * (ca. 2/5 der Karte). Genauer als `100vw`, spart mobil eine Bildgrösse.

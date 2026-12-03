@@ -23,7 +23,8 @@ function cardImage(name: string): NonNullable<ExpeditionDto['image']> {
 /**
  * Mock-Daten im DTO-Format. Fakten (Höhe, Dauer, Highlights) aus design-system.md.
  * TODO(content): Texte vom Auftraggeber bestätigen lassen, EN/ES sind Entwürfe.
- * TODO(content): Factsheet-PDFs (`factsheetPath`) fehlen noch.
+ * Factsheets: `public/factsheets/<slug>-<lang>.pdf`, pro Sprache in `translations.<lang>.factsheetPath`.
+ * TODO(content): Factsheet Cotopaxi EN/ES und alle Factsheets Chimborazo fehlen noch.
  */
 export const EXPEDITIONS_MOCK: readonly ExpeditionDto[] = [
   {
@@ -40,6 +41,7 @@ export const EXPEDITIONS_MOCK: readonly ExpeditionDto[] = [
           'Private Gipfelexpedition auf den Cotopaxi mit schrittweiser Akklimatisierung, geführt von zertifizierten lokalen Bergführern.',
         highlights: ['Gipfelsturm', 'Stufen-Akklimatisierung', 'Fünftausender-Einstieg'],
         imageAlt: 'Schneebedeckter Vulkankegel des Cotopaxi vor dunkelblauem Himmel',
+        factsheetPath: '/factsheets/cotopaxi-classic-de.pdf',
       },
       en: {
         name: 'Cotopaxi Classic',

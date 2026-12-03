@@ -1,3 +1,4 @@
+import type { Lang } from '../../site.config';
 import type { ImageAsset } from './image-asset';
 
 /**
@@ -15,6 +16,13 @@ export interface Expedition {
   readonly durationDays: number;
   readonly highlights: readonly string[];
   readonly image?: ImageAsset;
-  /** PDF-Factsheet relativ zu `public/`, fehlt, solange keines vorliegt */
-  readonly factsheetUrl?: string;
+  /** PDF-Factsheet, fehlt, solange keines vorliegt */
+  readonly factsheet?: Factsheet;
+}
+
+export interface Factsheet {
+  /** Pfad relativ zu `public/` */
+  readonly url: string;
+  /** Sprache des PDFs; kann von der Seitensprache abweichen (Rückfall auf Deutsch). */
+  readonly lang: Lang;
 }

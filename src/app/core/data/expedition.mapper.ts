@@ -5,12 +5,20 @@ import type { ExpeditionDto } from './expedition.dto';
 /**
  * DTO → Model in der gewünschten Sprache. Fehlende Übersetzungen fallen auf die Standardsprache
  * zurück; fehlt auch die, ist das ein Datenfehler (`undefined`, die Expedition wird nicht gezeigt).
+ * Das Factsheet fällt ebenso auf die Standardsprache zurück; `factsheet.lang` nennt die Sprache des PDFs.
  */
 export function toExpedition(dto: ExpeditionDto, lang: Lang): Expedition | undefined {
-  const text = dto.translations[lang] ?? dto.translations[SITE_CONFIG.defaultLang];
+  const fallback = dto.translations[SITE_CONFIG.defaultLang];
+  const text = dto.translations[lang] ?? fallback;
   if (!text) {
     return undefined;
   }
+  const own = dto.translations[lang]?.factsheetPath;
+  const factsheet = own
+    ? { url: own, lang }
+    : fallback?.factsheetPath
+      ? { url: fallback.factsheetPath, lang: SITE_CONFIG.defaultLang }
+      : undefined;
   return {
     slug: dto.slug,
     name: text.name,
@@ -29,7 +37,7 @@ export function toExpedition(dto: ExpeditionDto, lang: Lang): Expedition | undef
           },
         }
       : {}),
-    ...(dto.factsheetPath ? { factsheetUrl: dto.factsheetPath } : {}),
+    ...(factsheet ? { factsheet } : {}),
   };
 }
 
