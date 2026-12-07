@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+    body {
+      background-color: #f6f5f0;
+      font-family: Arial, Helvetica, sans-serif;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact;
+    }
+
+    /* Seiten-Struktur für exakte 2-Seiten-Druckausgabe */
+    .page {
+      width: 210mm;
+      height: 297mm;
+      box-sizing: border-box;
+      position: relative;
+      page-break-after: always;
+      overflow: hidden;
+    }
+    .page:last-child {
+      page-break-after: avoid;
+    }
+
+    .header {
+      background-color: #1c3d64;
+      color: #ffffff;
+      padding: 16px 30px 14px 30px;
+    }
+    .brand {
+      color: #c49a45;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 1.2px;
+      margin-bottom: 4px;
+    }
+    .title {
+      font-size: 26px;
+      font-weight: bold;
+      margin: 0 0 6px 0;
+      color: #ffffff;
+    }
+    .subtitle {
+      font-size: 12px;
+      font-style: italic;
+      color: #ffffff;
+    }
+    .gold-bar {
+      background-color: #c49a45;
+      height: 3px;
+      width: 100%;
+    }
+    .content {
+      padding: 18px 30px 40px 30px;
+    }
+    .grid-container {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      margin-bottom: 15px;
+    }
+    .text-column {
+      flex: 1.4;
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: #222222;
+    }
+    .text-column p {
+      margin: 0;
+    }
+    .image-column {
+      flex: 1;
+    }
+    .image-column img {
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+      display: block;
+    }
+
+    /* Highlights Card Container */
+    .highlights-card {
+      background-color: #ffffff;
+      border-radius: 5px;
+      padding: 12px 18px;
+      position: relative;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      margin-bottom: 18px;
+    }
+    .highlights-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background-color: #c49a45;
+      border-top-left-radius: 5px;
+      border-bottom-left-radius: 5px;
+    }
+    .highlights-title {
+      font-size: 13px;
+      font-weight: bold;
+      color: #1c3d64;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+    .highlights-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 11.5px;
+      color: #222222;
+      line-height: 1.45;
+    }
+    .highlights-list li {
+      margin-bottom: 4px;
+      position: relative;
+      padding-left: 12px;
+    }
+    .highlights-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+    }
+
+    /* Section Title */
+    .section-title {
+      font-size: 13.5px;
+      font-weight: bold;
+      color: #1c3d64;
+      letter-spacing: 0.5px;
+      padding-bottom: 4px;
+      border-bottom: 2px solid #1c3d64;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    /* Kompakte Tabelle Reiseverlauf */
+    .itinerary-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+      color: #222222;
+    }
+    .itinerary-table th {
+      background-color: #1c3d64;
+      color: #ffffff;
+      text-align: left;
+      padding: 6px 8px;
+      font-size: 10px;
+      font-weight: bold;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+    .itinerary-table td {
+      padding: 6px 8px;
+      vertical-align: middle;
+      border-bottom: 1px solid #e5e3dc;
+    }
+    .itinerary-table tr:nth-child(even) {
+      background-color: #ffffff;
+    }
+    .itinerary-table tr:nth-child(odd) {
+      background-color: #f0eee8;
+    }
+    .col-day {
+      font-weight: bold;
+      white-space: nowrap;
+      width: 8%;
+    }
+    .col-program {
+      font-weight: bold;
+      width: 32%;
+    }
+    .col-highlights {
+      width: 42%;
+      line-height: 1.3;
+    }
+    .col-lodging {
+      width: 18%;
+      font-size: 10px;
+      line-height: 1.2;
+    }
+    .meal-tag {
+      font-weight: bold;
+      color: #1c3d64;
+    }
+
+    /* Footer per Seite positionieren */
+    .footer {
+      position: absolute;
+      bottom: 15px;
+      left: 30px;
+      right: 30px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: #888888;
+    }
+
+    /* Leistungen Cards Grid */
+    .services-grid {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 14px;
+    }
+    .service-card {
+      flex: 1;
+      background-color: #ffffff;
+      border: 1px solid #dcdad2;
+      border-radius: 6px;
+      padding: 10px 12px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+    }
+    .service-card-title {
+      font-size: 11px;
+      font-weight: bold;
+      color: #1c3d64;
+      margin-bottom: 6px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid #eceae3;
+    }
+    .service-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 10.5px;
+      line-height: 1.35;
+      color: #222222;
+    }
+    .service-list li {
+      margin-bottom: 4px;
+      position: relative;
+      padding-left: 12px;
+    }
+    .service-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+    }
+
+    /* Preis Box */
+    .pricing-card {
+      background-color: #ffffff;
+      border: 1.5px solid #1c3d64;
+      border-radius: 6px;
+      padding: 12px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      margin-bottom: 14px;
+    }
+    .pricing-title {
+      font-size: 11.5px;
+      font-weight: bold;
+      color: #1c3d64;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+    .pricing-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10.5px;
+    }
+    .pricing-table th {
+      text-align: left;
+      padding: 4px 6px;
+      font-size: 10px;
+      font-weight: bold;
+      color: #1c3d64;
+      border-bottom: 1.5px solid #c49a45;
+    }
+    .pricing-table td {
+      padding: 5px 6px;
+      border-bottom: 1px solid #eee;
+    }
+    .pricing-table tr:last-child td {
+      border-bottom: none;
+    }
+    .price-col {
+      text-align: right;
+      font-weight: bold;
+      color: #1c3d64;
+    }
+    .pricing-note {
+      font-size: 8.5px;
+      font-style: italic;
+      color: #666666;
+      margin-top: 6px;
+      border-top: 1px solid #eeeeee;
+      padding-top: 4px;
+    }
+
+    .gallery-grid {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+    }
+    .gallery-card {
+      flex: 1;
+      border-radius: 6px;
+      overflow: hidden;
+      background-color: #1c3d64;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .gallery-card img {
+      width: 100%;
+      max-height: 230px; /* Leicht reduzierte Höhe gibt den Bildunterschriften Luft nach unten */
+      object-fit: cover;
+      display: block;
+    }
+    .gallery-caption {
+      background-color: #1c3d64;
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: bold;
+      text-align: center;
+      padding: 8px 10px;
+      letter-spacing: 0.3px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- SEITE 1 -->
+<div class="page">
+  <div class="header">
+    <div class="brand">ANDESPEAK EXPEDITIONS</div>
+    <div class="title">Cotopaxi & Chimborazo Combo (5.897 m & 6.263 m)</div>
+    <div class="subtitle">10 Tage / 9 Nächte • Die Doppelkrone: Ecuadors Giganten in einer Expedition</div>
+  </div>
+  <div class="gold-bar"></div>
+
+  <div class="content">
+    <div class="grid-container">
+      <div class="text-column">
+        <p>
+          <strong>Akklimatisierung, Ausdauer und zwei ikonische Gipfel in einer Reise:</strong> Dieses 10-tägige VPI-Programm führt dich über eine professionell abgestimmte Akklimatisierungskette direkt zu den beiden berühmtesten Vulkanen Südamerikas. Zuerst erreichst du den Kraterrand des Cotopaxi (5.897 m), um anschliessend bestens angepasst die Königsetappe am Chimborazo (6.263 m) – dem sonnennächsten Punkt der Erde – in Angriff zu nehmen.
+        </p>
+      </div>
+      <div class="image-column">
+        <img src="../../gotrekk-ecuador/COTOPAXI_16_9.jpg" alt="Cotopaxi">
+      </div>
+    </div>
+
+    <div class="highlights-card">
+      <div class="highlights-title">REISE-HIGHLIGHTS</div>
+      <ul class="highlights-list">
+        <li><strong>Zwei Fünftausender-Gipfel:</strong> Erfolgreiche Besteigung von Cotopaxi (5.897 m) & Chimborazo (6.263 m).</li>
+        <li><strong>4-Stufen-Akklimatisierung:</strong> Rucu Pichincha (4.696 m), Corazón (4.790 m) & Illiniza Norte (5.126 m).</li>
+        <li><strong>Maximale Sicherheit:</strong> Zertifizierte ASEGUIM / UIAGM Bergführer mit Betreuungsschlüssel 1:2 am Eis</li>
+        <li><strong>Authentisches Bergerlebnis:</strong> Übernachtungen in High Camp Domos und Berghütten</li>
+      </ul>
+    </div>
+
+    <div class="section-title">DETAILLIERTER REISEVERLAUF</div>
+
+    <table class="itinerary-table">
+      <thead>
+      <tr>
+        <th>TAG</th>
+        <th>PROGRAMM / ETAPPENZIEL</th>
+        <th>HIGHLIGHTS &amp; DETAILS</th>
+        <th>UNTERKUNFT &amp; VERPFLEGUNG</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr>
+        <td class="col-day">Tag 1</td>
+        <td class="col-program">Transfer In &amp; Ankunft Quito</td>
+        <td class="col-highlights">Empfang am Flughafen Quito, Transfer ins Hotel und Kennenlernen des Teams. Zeit zum Ankommen.</td>
+        <td class="col-lodging">Hotel Zhen, Quito<br><span class="meal-tag">(-/-/-)</span></td>
+      </tr>
+      <tr>
+        <td class="col-day">Tag 2</td>
+        <td class="col-program">Rucu Pichincha (4.696 m)</td>
+        <td class="col-highlights">Start der Akklimatisierung per Teleférico-Seilbahn und Wanderung auf Quitos Hausberg.</td>
+        <td class="col-lodging">Hotel Zhen, Quito<br><span class="meal-tag">(F/M/-)</span></td>
+      </tr>
+      <tr>
+        <td class="col-day">Tag 3</td>
+        <td class="col-program">Corazón (4.790 m)</td>
+        <td class="col-highlights">Eingehtour durch Anden-Pajonales mit Blick auf Cotopaxi und Illinizas.</td>
+        <td class="col-lodging">Mountain Lodge<br><span class="meal-tag">(F/M/A)</span></td>
+      </tr>
+      <tr>
+        <td class="col-day">Tag 4</td>
+        <td class="col-program">Illiniza Norte (5.126 m)</td>
+        <td class="col-highlights">Fels- und Schuttanstieg vom Refugio Nuevos Horizontes über die 5.000m-Marke.</td>
+        <td class="col-lodging">Mountain Lodge<br><span class="meal-tag">(F/M/A)</span></td>
+      </tr>
+      <tr>
+        <td class="col-day">Tag 5</td>
+        <td class="col-program">Aufstieg Cotopaxi Refugio (4.864 m)</td>
+        <td class="col-highlights">Fahrt in den Nationalpark, kurzer Aufstieg zur Hütte, Briefing & Ausrüstungscheck.</td>
+        <td class="col-lodging">Refugio José Rivas<br><span class="meal-tag">(F/-/-)</span></td>
+      </tr>
+      <tr>
+        <td class="col-day">Tag 6</td>
+        <td class="col-program">Gipfeltag Cotopaxi (5.897 m)</td>
+        <td class="col-highlights">Nächtlicher Aufstieg über den Gletscher zum Kraterrand. Abstieg &amp; Erholung.</td>
+        <td class="col-lodging">Refugio / Lodge<br><span class="meal-tag">(F/M/A)</span></td>
+      </tr>
+      <tr>
+        <td class="col-day">Tag 7</td>
+        <td class="col-program">Ruhetag & Erholung</td>
+        <td class="col-highlights">Entspannung, Kräfteregeneration und Vorbereitung auf den Chimborazo.</td>
+        <td class="col-lodging">Mountain Lodge<br><span class="meal-tag">(F/M/-)</span></td>
+      </tr>
+      <tr>
+        <td class="col-day">Tag 8</td>
+        <td class="col-program">Aufstieg High Camp Chimborazo (5.300 m)</td>
+        <td class="col-highlights">Anreise und Aufstieg ins High Camp mit Domos. Frühe Nachtruhe für den Gipfeltag.</td>
+        <td class="col-lodging">Chimborazo High Camp<br><span class="meal-tag">(F/-/-)</span></td>
+      </tr>
+	  <tr>
+        <td class="col-day">Tag 9</td>
+        <td class="col-program">Gipfeltag Chimborazo (6.263 m)</td>
+        <td class="col-highlights">Mitternachtsstart zum Dach Ecuadors. Abstieg, Packen und Rückfahrt nach Quito.</td>
+        <td class="col-lodging">Heimreise<br><span class="meal-tag">(F/-/-)</span></td>
+      </tr>
+	  <tr>
+        <td class="col-day">Tag 10</td>
+        <td class="col-program">Transfer Out &amp; Heimreise</td>
+        <td class="col-highlights">Flughafentransfer in Quito und Antritt des Rückfluges in die Schweiz.</td>
+        <td class="col-lodging">Heimreise<br><span class="meal-tag">(F/-/-)</span></td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="footer">
+    <div>Andespeak | High Altitude Expeditionen Ecuador</div>
+    <div>Seite 1 von 2</div>
+  </div>
+</div>
+
+<!-- SEITE 2 -->
+<div class="page">
+  <div class="content" style="padding-top: 30px;">
+    <div class="section-title">LEISTUNGEN &amp; ORGANISATORISCHES</div>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-card-title">Inbegriffene Leistungen</div>
+        <ul class="service-list">
+          <li><strong>Zertifizierte Bergführer:</strong> ASEGUIM / UIAGM Guides (max. 1:2 Betreuung am Eis).</li>
+          <li><strong>Unterkünfte:</strong> 3x Hotel Zhen (Quito), 4x Mountain Lodge, 1x Refugio José Rivas, 1x Chimborazo High Camp Domos.</li>
+          <li><strong>Verpflegung:</strong> Vollpension an den Berg- &amp; Vorbereitungstagen wie im Programm angegeben.</li>
+          <li><strong>Logistik:</strong> Alle privaten Transporter &amp; 4x4-Fahrzeuge inkl. Flughafentransfers.</li>
+          <li><strong>Permits:</strong> Eintrittsgebühren &amp; Bewilligungen für die Nationalparks.</li>
+          <li><strong>Ausrüstung:</strong> Technisches Leihequipment (Helm, Gurt, Steigeisen, Eispickel, Gletscherstiefel).</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <div class="service-card-title">Nicht inbegriffen</div>
+        <ul class="service-list">
+          <li><strong>Individuelle Anreise</strong> Internationaler Flug nach Quito</li>
+          <li><strong>Nicht erwähnte Mahlzeiten &amp; persönliche Getränke</strong></li>
+          <li><strong>Persönliches Equipment:</strong> Schlafsack (für Hüttenübernachtung) &amp; Stirnlampe</li>
+          <li><strong>Trinkgelder</strong> für Bergführer und Fahrer</li>
+          <li><strong>Persönliche Reise- und Annullierungskostenversicherung</strong></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pricing-card">
+      <div class="pricing-title">PREISE &amp; GRUPPENGRÖSSEN (OHNE FLUG)</div>
+      <table class="pricing-table">
+        <thead>
+        <tr>
+          <th>Teilnehmerzahl</th>
+          <th>Betreuungsschlüssel (Gletscher)</th>
+          <th style="text-align: right;">Preis pro Person</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+          <td><strong>1 Person</strong> (Privat-Expedition)</td>
+          <td>1:1 Führung am Berg</td>
+          <td class="price-col">CHF 4'890.–</td>
+        </tr>
+        <tr>
+          <td><strong>2 Personen</strong></td>
+          <td>1:2 Führung am Berg</td>
+          <td class="price-col">CHF 3'590.–</td>
+        </tr>
+        <tr>
+          <td><strong>3 Personen</strong></td>
+          <td>1:2 &amp; 1:1 Aufteilung am Berg</td>
+          <td class="price-col">CHF 3'190.–</td>
+        </tr>
+        <tr>
+          <td><strong>Ab 4 Personen</strong></td>
+          <td>1:2 Führung am Berg (2 Bergführer)</td>
+          <td class="price-col">CHF 2'790.–</td>
+        </tr>
+        </tbody>
+      </table>
+      <div class="pricing-note">
+        * Alle Preise pro Person in Schweizer Franken (CHF), exkl. internationaler Flug. Durchgeführt mit zertifizierten lokalen UIAGM / ASEGUIM Bergführern.
+      </div>
+    </div>
+
+    <div class="section-title">IMPRESSIONEN VON COTOPAXI &amp; CHIMBORAZO</div>
+
+    <div class="gallery-grid">
+      <div class="gallery-card">
+        <img src="../../gotrekk-ecuador/COTO ESTRELLAS.jpg" alt="Mitternachtsaufstieg">
+        <div class="gallery-caption">Mitternachtsaufstieg unter dem Sternenhimmel</div>
+      </div>
+      <div class="gallery-card">
+        <img src="../../gotrekk-ecuador/COTO 3.jpg" alt="Gipfelglück">
+        <div class="gallery-caption">Gipfelglück auf 5.897 m über dem Wolkenmeer</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div>Andespeak | High Altitude Expeditionen Ecuador</div>
+    <div>Seite 2 von 2</div>
+  </div>
+</div>
+
+</body>
+</html>
